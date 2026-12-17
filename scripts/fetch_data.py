@@ -90,7 +90,7 @@ def verify_archive(archive: Path) -> None:
         )
     with tarfile.open(archive, "r:bz2") as tf:
         names = tf.getnames()
-    if not any(n.rstrip("/") == "artic-api-data" for n in names):
+    if not any(n.rstrip("/") == "artic-api-data" or n.startswith("artic-api-data/") for n in names):
         raise SystemExit("archive does not contain artic-api-data/ root")
     prefix = {n.split("/")[0] for n in names if n}
     if len(prefix) != 1:
