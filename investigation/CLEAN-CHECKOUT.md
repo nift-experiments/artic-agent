@@ -1,21 +1,20 @@
 # Clean-checkout verification
 
-Final clean clones (from local repository commits prior to publication) were verified in a disposable directory outside the repositories:
+Final clean clones from the committed repositories were verified outside the working trees using the pinned Nift v4.15.0 binary and the local copy of the pinned dataset archive (same SHA-256 that `fetch_data.py` downloads from S3). Environment: Ubuntu 26.04, Python 3.14.4, Nift v4.15.0 release binary.
 
-| Migration | Fetch/validate pinned dataset | Full build (`scripts/build.py --cold`) | Verification sample | HTML pages | Notes |
-| --- | ---: | ---: | --- | ---: | --- |
-| `artic` | 74.77 s (extract from pinned 120 MiB archive; no network download needed for this run) | 74.03 s (prepare + Nift full build + redirects + search indexes) | 301 routes, 0 issues, 0 missing | 166,512 | Only `investigation/route-inventory-summary.json` (timing fields) differed from Git after build; no untracked state required |
-| `artic-agent` | 75.56 s | 66.00 s | 301 routes, 0 issues, 0 missing | 166,512 | Same timing-only summary diff; no untracked state required |
-
-Environment: local workstation (Ubuntu 26.04, Python 3.14.3, Nift v4.15.0 release binary). The dataset archive was supplied via `python3 scripts/fetch_data.py --archive <pinned archive>` so the test validates extraction, hash/VERSION/count validation and build without relying on pre-existing `.data`, `generated/`, `content/` or output state. No absolute developer-machine paths are required; `.data/` and generated output are gitignored and recreated. Normal fresh-machine reproduction uses `python3 scripts/fetch_data.py` to download the same pinned archive from S3.
+| Migration | Commit | Fetch + validate pinned archive | Full build (`scripts/build.py --cold`) | Verification sample | HTML pages | Git status after build |
+| --- | --- | ---: | ---: | --- | ---: | --- |
+| `artic` | `ad15d8f` | 71.66 s | 81.43 s (prepare + `nift build --all` + redirects + search indexes) | 301 routes, 0 missing, 0 issues | 166,512 | clean |
+| `artic-agent` | `2504eae` | 73.50 s | 63.64 s (prepare + `nift build --all` + redirects + compact search indexes) | 301 routes, 0 missing, 0 issues | 166,512 | clean |
 
 Commands:
 
 ```sh
 git clone <repo> clean && cd clean
-python3 scripts/fetch_data.py            # or --archive /path/to/pinned-artic-api-data.tar.bz2
+python3 scripts/fetch_data.py --archive /path/to/pinned-artic-api-data.tar.bz2
 NIFT_BIN=/path/to/nift-4.15.0 python3 scripts/build.py --cold
 python3 scripts/verify.py --sample 300
+git status --short   # empty
 ```
 
-Known non-source change: `scripts/prepare.py` writes measured timing fields (`prepared_seconds`, etc.) into `investigation/route-inventory-summary.json`; this makes that committed evidence file appear modified after a local rebuild though route/content counts are unchanged. This is derived evidence, not application state.
+The dataset validator checks archive SHA-256, extracted VERSION, dataset commit, endpoint record counts and writes `provenance.json` plus `.validated`; `build.py` reruns validation if either marker is missing. Generated output, extracted data and route contexts are gitignored. `prepare.py` now writes only deterministic counts/provenance into `investigation/route-inventory-summary.json` (timings stay in ephemeral `generated/build-report.json`), so a full cold build leaves the working tree clean. Full official verification (166,512 routes) is recorded in `investigation/verification-report.json`; the clean-clone check above used the documented 300-route stride sample.
