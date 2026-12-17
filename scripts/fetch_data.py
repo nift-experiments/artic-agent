@@ -124,12 +124,25 @@ def validate_extracted(data_root: Path) -> None:
     if git_head.exists():
         ref = git_head.read_text().strip()
         if ref.startswith("ref: "):
-            ref_file = d / ".git" / ref[5:]
+            ref_name = ref[5:]
+            ref_file = d / ".git" / ref_name
             if ref_file.exists():
                 head = ref_file.read_text().strip()
+            else:
+                packed = d / ".git/packed-refs"
+                if packed.exists():
+                    for line in packed.read_text().splitlines():
+                        if line.startswith("#") or not line.strip():
+                            continue
+                        parts = line.split()
+                        if len(parts) == 2 and parts[1] in (ref_name, "refs/heads/" + ref_name):
+                            head = parts[0]
+                            break
         else:
             head = ref
-    if head and head != DATASET_COMMIT:
+    if head is None:
+        raise SystemExit("cannot determine dataset commit from archive .git checkout")
+    if head != DATASET_COMMIT:
         raise SystemExit(f"dataset git commit mismatch: {head} != {DATASET_COMMIT}")
     provenance = {
         "repository": "https://github.com/art-institute-of-chicago/api-data",
@@ -142,6 +155,7 @@ def validate_extracted(data_root: Path) -> None:
         "extracted_dir": str(d.relative_to(ROOT)) if d.is_relative_to(ROOT) else str(d),
     }
     (data_root / "provenance.json").write_text(json.dumps(provenance, indent=2) + "\n")
+    (data_root / ".validated").write_text(json.dumps({"sha256": ARCHIVE_SHA256, "commit": DATASET_COMMIT}) + "\n")
     print(json.dumps(provenance, indent=2))
 
 

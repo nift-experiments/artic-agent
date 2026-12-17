@@ -1,0 +1,16 @@
+{
+  "instance_id": 113977052,
+  "label": "nift-artic-bench",
+  "type": "g6-standard-4",
+  "region": "us-east",
+  "created_unix": 1797521122.02,
+  "deleted_unix": 1797531649.05,
+  "hours": 2.92,
+  "list_price_usd_per_hour": 0.072,
+  "projected_cost_usd": 0.211,
+  "balance_uninvoiced_before_usd": 10.48,
+  "balance_uninvoiced_after_usd": 10.7,
+  "observed_unbilled_delta_usd": 0.22,
+  "delete_confirmation": "GET /linode/instances/113977052 returned HTTP 404 after deletion; GET /linode/instances returned an empty list; no other campaign instances were present.",
+  "source": "Linode API via benchmarks/driver.py; sanitized from local bench state/bench.json (keys/tokens omitted)."
+}

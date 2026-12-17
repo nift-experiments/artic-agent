@@ -1,7 +1,7 @@
 {
   "harness": "original artic.edu Laravel through local deterministic dataset adapter",
   "base_url": "http://127.0.0.1:18083",
-  "route_inventory": "exports/representative-routes.jsonl",
+  "route_inventory": "baseline/representative-routes.jsonl",
   "requested_routes": 260,
   "exported_routes": 260,
   "families": {

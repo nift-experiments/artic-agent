@@ -30,7 +30,7 @@ python3 scripts/serve.py --port 8080
 python3 scripts/verify.py --compare ../artic
 ```
 
-`scripts/build.py` measures each stage into `generated/build-report.json`. Preprocessing is `scripts/prepare.py`; page generation is native Nift `nift build` (v4.15.0 unchanged); search-index construction is `scripts/build_search_index.py`.
+`scripts/build.py` measures each stage into ephemeral, gitignored `generated/build-report.json`. Preprocessing is `scripts/prepare.py`; page generation is native Nift `nift build --all` (v4.15.0 unchanged); search-index construction is `scripts/build_search_index.py`.
 
 ## Agent-oriented architecture
 

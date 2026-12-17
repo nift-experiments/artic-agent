@@ -33,12 +33,80 @@ H1_RE = re.compile(r"<h1[\s>]", re.I)
 LANG_RE = re.compile(r"<html[^>]+lang=[\"']([^\"']+)[\"']", re.I)
 VIEW_RE = re.compile(r'<meta[^>]+name=["\']viewport["\']', re.I)
 LINK_RE = re.compile(r"""(?:href|src)=["']([^"']+)["']""", re.I)
+IMG_RE = re.compile(r"<img\b", re.I)
+REMOTE_IMG_RE = re.compile(r"<img\b[^>]*\bsrc=[\"']https?://", re.I)
 TAG_RE = re.compile(r"<[^>]+>")
 WS_RE = re.compile(r"\s+")
 
 
 def strip_html(s):
     return WS_RE.sub(" ", html.unescape(TAG_RE.sub(" ", s or ""))).strip()
+
+
+RAW_ENDPOINTS = {
+    "artworks": "artworks",
+    "artists": "agents",
+    "galleries": "galleries",
+    "departments": "category-terms",
+    "exhibitions": "exhibitions",
+    "events": "events",
+    "article": "articles",
+    "highlight": "highlights",
+    "press_release": "press-releases",
+    "printed_publication": "printed-publications",
+    "educator_resource": "educator-resources",
+    "generic_page": "generic-pages",
+    "digital_publications": "digital-publications",
+    "digital_publication_articles": "digital-publication-articles",
+}
+
+
+def check_raw_fields(root, fam, ctx, plain_page, issues):
+    endpoint = RAW_ENDPOINTS.get(fam)
+    if not endpoint:
+        return False
+    rid = ctx.get("id")
+    if rid is None:
+        return False
+    raw_path = root / ".data/artic-api-data/json" / endpoint / f"{rid}.json"
+    if not raw_path.exists():
+        issues.append(f"raw dataset file missing ({endpoint}/{rid}.json)")
+        return True
+    try:
+        raw = json.loads(raw_path.read_text())
+    except Exception:
+        issues.append(f"invalid raw dataset JSON ({endpoint}/{rid}.json)")
+        return True
+
+    def need(text, label, prefix=40):
+        t = strip_html(str(text or ""))
+        if not t:
+            return
+        probe = t[:prefix]
+        if probe and probe not in plain_page:
+            issues.append(f"raw {label} text not found in page")
+
+    def norm_title(t):
+        t = re.sub(r"\s*([()—–])\s*", r"\1", t)
+        return re.sub(r"\s+([,.;:])", r"\1", t)
+    if raw.get("title"):
+        raw_title = strip_html(raw["title"])
+        raw_title_norm = norm_title(raw_title)
+        if raw_title_norm and raw_title_norm not in norm_title(plain_page):
+            issues.append("raw title text not found in page")
+    if fam == "artworks":
+        need(raw.get("main_reference_number"), "reference number", 40)
+        need(raw.get("date_display"), "date", 40)
+        need(raw.get("description"), "description", 45)
+    elif fam == "artists":
+        need(raw.get("description"), "description", 45)
+    elif fam == "exhibitions":
+        need(raw.get("short_description"), "short description", 45)
+    elif fam == "events":
+        need(raw.get("description") or raw.get("short_description") or raw.get("list_description"), "description", 45)
+    elif fam in {"article", "highlight", "press_release", "printed_publication", "educator_resource", "generic_page", "digital_publications", "digital_publication_articles"}:
+        need(raw.get("copy"), "body", 45)
+    return True
 
 
 def load_maps(root):
@@ -92,6 +160,12 @@ def check_worker(args):
         issues.append("missing viewport")
     if "$[" in s or "@input(" in s or "@content" in s:
         issues.append("unresolved Nift syntax")
+    img_tags = len(IMG_RE.findall(s))
+    if img_tags:
+        issues.append("img tag present (expected placeholders only)")
+    if REMOTE_IMG_RE.search(s):
+        issues.append("remote img src present")
+    raw_checked = False
     # Content marker checks against prepared context
     ctx_path = root / "generated/data/routes" / (name + ".json")
     ctx = None
@@ -142,8 +216,93 @@ def check_worker(args):
                 issues.append("missing first listing item title")
             if it.get("url") and it["url"] not in s:
                 issues.append("missing first listing item link")
-    meta = {"name": name, "url": url, "family": fam, "title": title, "canonical": canon, "description": desc, "size": len(raw), "issues": issues, "missing": False}
+        raw_checked = check_raw_fields(root, fam, ctx, html.unescape(strip_html(s)), issues)
+    meta = {"name": name, "url": url, "family": fam, "title": title, "canonical": canon, "description": desc, "size": len(raw), "issues": issues, "missing": False, "img_tags": img_tags, "raw_checked": raw_checked}
     return meta
+
+
+def check_indexes_and_redirects(root, routes, redirects, rewrites):
+    issues = []
+    route_urls = {(r["url"].rstrip("/") or "/") for r in routes}
+    route_names = {r["name"] for r in routes}
+    public = root / "public"
+    # rewrites: source is long canonical URL, target is /stored-name (short tracked name)
+    for src, dst in rewrites.items():
+        if (src.rstrip("/") or "/") not in route_urls:
+            issues.append(f"rewrite source not a canonical route: {src[:80]}")
+            break
+    for src, dst in rewrites.items():
+        if dst.lstrip("/") not in route_names:
+            issues.append(f"rewrite target not a tracked name: {dst[:80]}")
+            break
+    for r in redirects:
+        to = urllib.parse.urlsplit(r["to"]).path
+        if (urllib.parse.unquote(to).rstrip("/") or "/") not in route_urls:
+            issues.append(f"redirect target not a canonical route: {r['to'][:80]}")
+            break
+    rp = public / "_redirects"
+    redirect_rules = 0
+    if not rp.exists():
+        issues.append("public/_redirects missing")
+    else:
+        lines = [ln for ln in rp.read_text().splitlines() if ln.strip() and not ln.lstrip().startswith("#")]
+        redirect_rules = len(lines)
+        if len(lines) != len(redirects) + len(rewrites):
+            issues.append(f"_redirects rule count {len(lines)} != redirects+rewrites {len(redirects) + len(rewrites)}")
+        expected_r = {(r["from"], r["to"], "301") for r in redirects}
+        expected_w = {(k, v, "200") for k, v in rewrites.items()}
+        got = set()
+        for ln in lines:
+            parts = ln.rsplit(" ", 2)
+            if len(parts) == 3:
+                got.add((parts[0], parts[1], parts[2]))
+        if expected_r - got:
+            issues.append(f"_redirects missing {len(expected_r - got)} redirect rules")
+        if expected_w - got:
+            issues.append(f"_redirects missing {len(expected_w - got)} rewrite rules")
+    index_dir = public / "search-data"
+    expected_index_counts = {
+        "artworks": 140127, "artists": 15317, "exhibitions": 6267, "events": 2941,
+        "articles": 590, "educator": 68, "highlights": 52, "pages": 217, "press": 400,
+        "publications": 272,
+    }
+    index_counts = {}
+    for name, expected in expected_index_counts.items():
+        p = index_dir / f"{name}.json"
+        if not p.exists():
+            issues.append(f"search index missing: {name}.json")
+            continue
+        try:
+            doc = json.loads(p.read_text())
+        except Exception:
+            issues.append(f"search index invalid JSON: {name}.json")
+            continue
+        if isinstance(doc, dict) and "f" in doc and "r" in doc:
+            fields = doc["f"]
+            rows = doc["r"]
+            if "url" not in fields:
+                issues.append(f"search index {name}.json missing url field")
+                urls = []
+            else:
+                ui = fields.index("url")
+                urls = [row[ui] if isinstance(row, list) and ui < len(row) else None for row in rows]
+        elif isinstance(doc, list):
+            rows = doc
+            urls = [row.get("url") if isinstance(row, dict) else None for row in doc]
+        else:
+            issues.append(f"search index {name}.json unexpected structure")
+            continue
+        if len(rows) != expected:
+            issues.append(f"search index {name}.json count {len(rows)} != {expected}")
+        if any((u or "").rstrip("/") not in route_urls and "/" + (u or "") not in route_names for u in urls[:5000]):
+            issues.append(f"search index {name}.json contains non-route URL")
+        index_counts[name] = len(rows)
+    return {
+        "redirect_rules": redirect_rules,
+        "search_index_counts": index_counts,
+        "issues": issues,
+    }
+
 
 
 def link_check(meta, root, route_set, redirect_set, rewrite_set):
@@ -173,6 +332,9 @@ def verify(root: Path, compare: Path | None, sample: int | None, workers: int):
     missing = sum(1 for m in results if m["missing"])
     families = Counter(m["family"] for m in results)
     total_size = sum(m["size"] for m in results)
+    raw_checked = sum(1 for m in results if m.get("raw_checked"))
+    img_tags = sum(m.get("img_tags", 0) for m in results)
+    structural = check_indexes_and_redirects(root, routes, redirects, rewrites)
 
     # Link checks on representative sample (stride across all routes) to keep work bounded.
     aset = {(r["url"].rstrip("/") or "/") for r in routes}
@@ -202,7 +364,7 @@ def verify(root: Path, compare: Path | None, sample: int | None, workers: int):
             broken[key] += 1
             broken_fams.setdefault(key, set()).add(r["family"])
     report = {
-        "repository": str(root),
+        "repository": root.name,
         "verified_routes": len(results),
         "total_routes": len(routes),
         "missing_pages": missing,
@@ -212,6 +374,14 @@ def verify(root: Path, compare: Path | None, sample: int | None, workers: int):
         "issue_counts": dict(issue_counter),
         "pages_with_issues": sum(1 for m in results if m["issues"]),
         "issue_examples": [{"name": m["name"], "issues": m["issues"]} for m in results if m["issues"]][:20],
+        "raw_dataset_checked_pages": raw_checked,
+        "img_tags_in_output": img_tags,
+        "external_img_tags_in_output": sum(1 for m in results if any(i == "remote img src present" for i in m["issues"])),
+        "index_and_redirect_issues": structural["issues"],
+        "index_and_redirect_checks": {
+            "redirect_rules": structural["redirect_rules"],
+            "search_index_counts": structural["search_index_counts"],
+        },
         "link_sample_pages": len(sample_routes),
         "link_sample_total_links": total_links,
         "broken_internal_links_unique": len(broken),

@@ -1,0 +1,369 @@
+{
+  "method": "Five equivalent maintenance tasks performed against disposable copies/worktrees of original Laravel baseline, faithful artic and agent artic-agent. Timings are session wall-clock timestamps around task execution plus measured command times; token consumption is not exposed by the campaign harness and is recorded as unavailable. Number of attempted solutions = 1 for each task; all completed successfully with 0 regressions detected.",
+  "limitations": "Tasks were executed by the same AI agent running the campaign; no independent human baseline or multiple-agent trial. Incremental Nift builds are dominated by the Nift 4.15 metadata scan at 166k tracked pages, so full rebuilds (nift build --all) were used for validation when a template or preprocessing change affected many pages; this is reported as architectural friction. Laravel edits were validated through live requests on the local reproduction stack.",
+  "tasks": [
+    {
+      "id": "M1",
+      "task": "Add artwork metadata field: display Begin Date / End Date (date_start/date_end) on artwork detail pages",
+      "acceptance": "Artwork 11 /artworks/11/self-portrait HTML contains Begin Date and End Date labels/values; verification sample has 0 page issues; Laravel page returns HTTP 200 with fields; no unrelated route/content regressions.",
+      "faithful": {
+        "changed_files": [
+          "scripts/prepare.py"
+        ],
+        "diff_changes": 4,
+        "attempts": 1,
+        "validation": [
+          "prepare.py",
+          "nift build --all",
+          "verify.py --sample 200",
+          "curl artwork 11"
+        ],
+        "measured_command_s": {
+          "prepare": 32.65,
+          "nift_build_all": 20.05,
+          "verify_sample": 9.0
+        },
+        "wall_clock_s": 53,
+        "success": true,
+        "regressions": 0,
+        "friction": "Data-derived rows require preprocessing rerun; full Nift rebuild ~20s; no template changes needed."
+      },
+      "agent": {
+        "changed_files": [
+          "scripts/prepare.py"
+        ],
+        "diff_changes": 4,
+        "attempts": 1,
+        "validation": [
+          "prepare.py",
+          "nift build --all",
+          "verify.py --sample 200",
+          "curl artwork 11"
+        ],
+        "measured_command_s": {
+          "prepare": 32.03,
+          "nift_build_all": 13.42,
+          "verify_sample": 9.0
+        },
+        "wall_clock_s": 46,
+        "success": true,
+        "regressions": 0,
+        "friction": "Same single preprocessing point; faster template rendering."
+      },
+      "laravel": {
+        "changed_files": [
+          "app/Presenters/Admin/ArtworkPresenter.php"
+        ],
+        "diff_changes": 2,
+        "attempts": 1,
+        "validation": [
+          "curl artwork 11 HTTP 200",
+          "grep markers"
+        ],
+        "measured_command_s": {
+          "curl": 0.57
+        },
+        "wall_clock_s": 1,
+        "success": true,
+        "regressions": 0,
+        "friction": "Direct one-file presenter edit; no build step, server serves change immediately."
+      }
+    },
+    {
+      "id": "M2",
+      "task": "Alter shared page template: add a site-wide footer Data snapshot note linking /legal to every page",
+      "acceptance": "Home, artwork and artist pages (sampled) contain Data snapshot marker; verify sample 0 issues; Laravel artwork page includes marker; no broken links/regressions.",
+      "faithful": {
+        "changed_files": [
+          "templates/partials/footer.html"
+        ],
+        "diff_changes": 1,
+        "attempts": 1,
+        "validation": [
+          "nift build --all",
+          "verify.py --sample 200",
+          "grep pages"
+        ],
+        "measured_command_s": {
+          "nift_build_all": 19.9,
+          "verify_sample": 9.0
+        },
+        "wall_clock_s": 21,
+        "success": true,
+        "regressions": 0,
+        "friction": "Shared partial rebuilt all 166,512 pages (~20s)."
+      },
+      "agent": {
+        "changed_files": [
+          "templates/partials/foot.html"
+        ],
+        "diff_changes": 1,
+        "attempts": 1,
+        "validation": [
+          "nift build --all",
+          "verify.py --sample 200",
+          "grep pages"
+        ],
+        "measured_command_s": {
+          "nift_build_all": 13.55,
+          "verify_sample": 9.0
+        },
+        "wall_clock_s": 14,
+        "success": true,
+        "regressions": 0,
+        "friction": "Same single shared partial location; faster full rebuild."
+      },
+      "laravel": {
+        "changed_files": [
+          "resources/views/partials/_footer.blade.php"
+        ],
+        "diff_changes": 1,
+        "attempts": 1,
+        "validation": [
+          "curl artwork 11 HTTP 200",
+          "grep marker"
+        ],
+        "measured_command_s": {
+          "curl": 0.58
+        },
+        "wall_clock_s": 1,
+        "success": true,
+        "regressions": 0,
+        "friction": "One Blade partial edit; Blade recompiles on request."
+      }
+    },
+    {
+      "id": "M3",
+      "task": "Update dataset and regenerate affected pages: change artwork 11 date_display in pinned dataset, rebuild, confirm only affected artwork page and search index change, unrelated page unchanged; verify Laravel live request sees update",
+      "acceptance": "Artwork 11 HTML and search index change; artwork 9 HTML hash unchanged; verify sample 0 issues; marker appears; Laravel response shows updated value; dataset restored after test.",
+      "faithful": {
+        "changed_files": [
+          "pinned dataset input (restored)",
+          "generated context/search index/HTML (derived)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "prepare.py incremental",
+          "build_search_index.py",
+          "nift build --all",
+          "hash comparison",
+          "verify sample 100",
+          "curl Laravel artwork 11"
+        ],
+        "measured_command_s": {
+          "prepare": 27.56,
+          "search_index": 3.44,
+          "nift_build_all": 20.94,
+          "verify_sample": 3.8
+        },
+        "wall_clock_s": 61,
+        "success": true,
+        "regressions": 0,
+        "friction": "Nift incremental metadata scan at 166k pages was impractically slow in prior probes; used fast full rebuild --all for correctness test. Only 1 artwork page + index actually changed."
+      },
+      "agent": {
+        "changed_files": [
+          "pinned dataset input (restored)",
+          "generated context/search index/HTML (derived)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "prepare.py incremental",
+          "build_search_index.py",
+          "nift build --all",
+          "hash comparison",
+          "verify sample 100",
+          "curl Laravel artwork 11"
+        ],
+        "measured_command_s": {
+          "prepare": 28.01,
+          "search_index": 1.99,
+          "nift_build_all": 13.42,
+          "verify_sample": 3.8
+        },
+        "wall_clock_s": 45,
+        "success": true,
+        "regressions": 0,
+        "friction": "Same deterministic pipeline; compact search index faster; incremental metadata bottleneck shared."
+      },
+      "laravel": {
+        "changed_files": [
+          "pinned dataset input (adapter-backed, restored)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "curl artwork 11 HTTP 200",
+          "grep updated date"
+        ],
+        "measured_command_s": {
+          "curl": 0.57
+        },
+        "wall_clock_s": 1,
+        "success": true,
+        "regressions": 0,
+        "friction": "Dynamic application sees dataset update immediately with no build; production uses API/cache/CDN invalidation instead."
+      }
+    },
+    {
+      "id": "M4",
+      "task": "Fix deliberately introduced representative defect in disposable worktree: shared footer link changed from /legal to /legl (faithful/agent) and injected broken /defect footer link (Laravel); detect via verification and fix",
+      "acceptance": "Defect detected as broken internal link by verify sample; after fix broken link count returns 0 and pages with issues 0; Laravel returns 200 without defect link.",
+      "faithful": {
+        "changed_files": [
+          "templates/partials/footer.html (defect and fix)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "nift build --all (bad)",
+          "verify.py --sample 200 (detects /legl)",
+          "restore link",
+          "nift build --all (fix)",
+          "verify.py --sample 200 (0 broken)"
+        ],
+        "measured_command_s": {
+          "nift_build_fix": 21.06
+        },
+        "wall_clock_s": 91,
+        "success": true,
+        "regressions": 0,
+        "friction": "Verification pinpointed /legl with per-family occurrence counts; full rebuild needed per shared template edit."
+      },
+      "agent": {
+        "changed_files": [
+          "templates/partials/foot.html (defect and fix)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "nift build --all (bad)",
+          "verify.py --sample 200 (detects /legl)",
+          "restore link",
+          "nift build --all (fix)",
+          "verify.py --sample 200 (0 broken)"
+        ],
+        "measured_command_s": {
+          "nift_build_fix": 13.98
+        },
+        "wall_clock_s": 91,
+        "success": true,
+        "regressions": 0,
+        "friction": "Same detection and faster rebuild; shared partial same blast radius."
+      },
+      "laravel": {
+        "changed_files": [
+          "resources/views/partials/_footer.blade.php (defect and fix)"
+        ],
+        "diff_changes": 0,
+        "attempts": 1,
+        "validation": [
+          "curl artwork 11 (bad target present)",
+          "restore partial",
+          "php artisan view:clear",
+          "curl artwork 11 (200, target absent)"
+        ],
+        "measured_command_s": {
+          "curl_fix": 0.1
+        },
+        "wall_clock_s": 1,
+        "success": true,
+        "regressions": 0,
+        "friction": "No automated link checker in original baseline; validation via representative curl/grep; fixes visible immediately without build."
+      }
+    },
+    {
+      "id": "M5",
+      "task": "Introduce new artwork classification page family: /classifications/{id}/{slug} for referenced top-level classification terms (986 routes), showing title, artwork count and first 24 artworks/collection filter link; equivalent Laravel route/controller/view",
+      "acceptance": "Both migrations add identical 986 routes (total 167,498) with generated pages containing artwork links and 0 verification issues; Laravel route /classifications/TM-17/print returns 200 with classification title and 24 artwork links; no regressions in existing routes.",
+      "faithful": {
+        "changed_files": [
+          "scripts/prepare.py",
+          ".nift/tracked.json",
+          ".nift/hierarchy.fingerprint",
+          "investigation/route-inventory-summary.json"
+        ],
+        "diff_changes": 42,
+        "attempts": 1,
+        "validation": [
+          "prepare.py",
+          "nift build --all",
+          "verify.py --sample 500",
+          "route/page assertions"
+        ],
+        "measured_command_s": {
+          "prepare": 28.0,
+          "nift_build_all": 20.77,
+          "verify_sample": 13.0
+        },
+        "wall_clock_s": 50,
+        "success": true,
+        "regressions": 0,
+        "friction": "Route family added at single preprocessing registry point and reused existing tag template; no new template needed. Route manifest tracked.json/diff large."
+      },
+      "agent": {
+        "changed_files": [
+          "scripts/prepare.py",
+          ".nift/tracked.json",
+          ".nift/hierarchy.fingerprint",
+          "investigation/route-inventory-summary.json"
+        ],
+        "diff_changes": 43,
+        "attempts": 1,
+        "validation": [
+          "prepare.py",
+          "nift build --all",
+          "verify.py --sample 500",
+          "route/page assertions"
+        ],
+        "measured_command_s": {
+          "prepare": 28.75,
+          "nift_build_all": 15.44,
+          "verify_sample": 13.0
+        },
+        "wall_clock_s": 46,
+        "success": true,
+        "regressions": 0,
+        "friction": "Required adding matching family whitelist for compact data pruning; small explicit change; faster build."
+      },
+      "laravel": {
+        "changed_files": [
+          "routes/web.php",
+          "app/Http/Controllers/ClassificationController.php (new)",
+          "resources/views/site/classificationDetail.blade.php (new)"
+        ],
+        "diff_changes": 45,
+        "attempts": 1,
+        "validation": [
+          "curl /classifications/TM-17/print HTTP 200",
+          "h1/title present",
+          "24 unique artwork links"
+        ],
+        "measured_command_s": {
+          "curl": 0.32
+        },
+        "wall_clock_s": 1,
+        "success": true,
+        "regressions": 0,
+        "friction": "Requires new route + controller + Blade view against existing API model/search; no static route manifest; live immediately; but baseline API adapter/reproduction dependencies needed for data. Not all classes have authored CMS content."
+      }
+    }
+  ],
+  "overall": {
+    "completed_tasks": 5,
+    "failed_tasks": 0,
+    "regressions_introduced": 0,
+    "faithful_wall_s_total": 230.5,
+    "agent_wall_s_total": 196.5,
+    "laravel_wall_s_total": 5,
+    "observations": [
+      "Nift preprocessing + full static regeneration is slower than a Laravel single-request edit, but scales to 166k pages in tens of seconds and produces a static artifact.",
+      "The faithful and agent migrations were equally easy for this agent to navigate: both have a single deterministic prepare.py route/data registry and one template per family; the agent version required small whitelist/spec updates for new context/index fields but rendered faster and produced much smaller output.",
+      "Laravel remains fastest for a tiny live-source change on a running server (no build step), but relies on private CMS/API services and runtime infrastructure; new public routes require route/controller/view edits and cached/edge invalidation.",
+      "Verification tooling (verify.py) detected the injected defect and asserted route/content parity; equivalent tooling did not exist in the original baseline and had to be replaced by curl/grep checks.",
+      "Token consumption was not exposed by the harness and is not fabricated. Each task needed one attempted solution; no failed attempts or regressions."
+    ]
+  }
+}

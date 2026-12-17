@@ -1,0 +1,87 @@
+diff --git a/scripts/prepare.py b/scripts/prepare.py
+index 5921993..15ccfc0 100644
+--- a/scripts/prepare.py
++++ b/scripts/prepare.py
+@@ -302,6 +302,10 @@ def artwork_worker(args):
+     elif title:
+         add("Title", esc(title))
+     add("Date", esc(raw.get("date_display")))
++    if raw.get("date_start") is not None:
++        add("Begin Date", esc(raw.get("date_start")))
++    if raw.get("date_end") is not None:
++        add("End Date", esc(raw.get("date_end")))
+     add("Place of Origin", esc(raw.get("place_of_origin")))
+     add("Medium", esc(raw.get("medium_display")))
+     add("Dimensions", esc(raw.get("dimensions")))
+@@ -418,6 +422,7 @@ def artwork_worker(args):
+         "artwork_type_title": raw.get("artwork_type_title") or "",
+         "has_thumbnail": raw.get("thumbnail") is not None,
+         "image_id": image_id,
++        "classification_ids": raw.get("classification_ids") or [],
+     }
+     search = {
+         "id": aid, "title": title, "url": url, "date_display": raw.get("date_display") or "",
+@@ -615,6 +620,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+     by_artist = defaultdict(list)
+     by_gallery = defaultdict(list)
+     by_dept = defaultdict(list)
++    by_classification = defaultdict(list)
+     for s in summaries:
+         card = {
+             "title": s["title"], "url": s["url"],
+@@ -627,6 +633,9 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+             by_gallery[s["gallery_id"]].append(card)
+         if s["department_id"] and not s["is_deaccessioned"]:
+             by_dept[s["department_id"]].append(card)
++        if not s["is_deaccessioned"]:
++            for cid in s.get("classification_ids") or []:
++                by_classification[str(cid)].append(card)
+ 
+     # ---- department terms ----
+     dept_terms = {}
+@@ -656,6 +665,35 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+         c.put_context(name, ctx)
+         c.add_route(name, ctx["title"], "templates/departments/show.html", "departments")
+ 
++    # ---- classification terms (new artwork classification pages) ----
++    class_terms = {}
++    for d in c.load_endpoint("category-terms"):
++        cid = str(d.get("id"))
++        if cid.startswith("TM-") and d.get("subtype") == "classification" and d.get("parent_id") is None:
++            class_terms[cid] = d
++    active_classes = sorted(cid for cid in class_terms if cid in by_classification and by_classification[cid])
++    for cid in active_classes:
++        d = class_terms[cid]
++        title = d.get("title") or cid
++        slug = title_slug(title) or cid.replace("-", "-")
++        name = f"classifications/{cid}/{slug}"
++        cards = by_classification[cid]
++        ctx = {
++            "family": "classification", "name": name, "url": "/" + name,
++            "title": title, "meta_title": title,
++            "meta_description": "Classification",
++            "id": cid, "slug": slug,
++            "artwork_count": len(cards),
++            "artworks": cards[:24],
++            "has_more": len(cards) > 24,
++            "collection_url": f"/collection?classification_ids={cid}",
++            "description_html": "",
++            "license_text": d.get("license_text") or "",
++            "license_links": d.get("license_links") or [],
++        }
++        c.put_context(name, ctx)
++        c.add_route(name, title, "templates/departments/show.html", "classifications")
++
+     # ---- artists (agents referenced by artworks or is_artist) ----
+     artist_ids = sorted({aid for s in summaries for aid in s["artist_ids"]})
+     for aid in artist_ids:
+diff --git a/templates/partials/footer.html b/templates/partials/footer.html
+index eda8522..4e1ce80 100644
+--- a/templates/partials/footer.html
++++ b/templates/partials/footer.html
+@@ -1,4 +1,5 @@
+ <footer id="footer" class="g-footer">
++  <p class="g-footer__snapshot">Data snapshot: <a href="/legal">api-data f013453f9e26 · 2026-12-13</a></p>
+   <a href="#a17" class="g-footer__top-link arrow-link arrow-link--up f-small-caps">Back to top <span>&uarr;</span></a>
+   <div class="g-footer__inner">
+     <h2 class="sr-only" id="h-footer-grid">Footer content</h2>

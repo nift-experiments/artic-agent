@@ -65,8 +65,8 @@ def main():
         mdesc_m=re.search(r'<meta[^>]+name=["\']description["\'][^>]*content=["\']([^"\']*)["\']',mhtml,re.I); mdesc=html.unescape(mdesc_m.group(1)) if mdesc_m else ''
         if btitle==mtitle: title_match+=1
         elif len(issues)<20: issues.append({'name':r['name'],'kind':'title','baseline':btitle[:120],'migration':mtitle[:120]})
-        bcan_path=urllib.parse.urlsplit(r.get('canonical','')).path.rstrip('/') or '/'
-        mcan_path=urllib.parse.urlsplit(mcan).path.rstrip('/') or '/'
+        bcan_path=urllib.parse.unquote(urllib.parse.urlsplit(r.get('canonical','')).path).rstrip('/') or '/'
+        mcan_path=urllib.parse.unquote(urllib.parse.urlsplit(mcan).path).rstrip('/') or '/'
         if bcan_path==mcan_path: canon_match+=1
         elif len(issues)<20: issues.append({'name':r['name'],'kind':'canonical','baseline':bcan_path,'migration':mcan_path})
         if r.get('description','')==mdesc: desc_match+=1

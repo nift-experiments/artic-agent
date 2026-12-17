@@ -15,35 +15,65 @@ Local PHP packages `php8.5-pgsql`, `php8.5-xml`, `php8.5-gmp` were extracted fro
 
 ## Reproduction steps
 
-1. Copy the pinned upstream checkout to a disposable baseline directory (do not modify the upstream clone/repository).
-2. Install PHP dependencies: `composer install --no-interaction --prefer-dist` (run through the PHP wrapper so extensions are visible; then `php artisan package:discover`).
-3. Apply documented local-only adaptations:
-   - `patches/pgvector_create_vector_extension.php` — no-op the pgvector `CREATE EXTENSION vector` migration (server extension not installed; embeddings are not used for public page rendering). Place over `vendor/pgvector/pgvector/src/laravel/migrations/2022_08_03_000000_create_vector_extension.php`.
-   - `patches/rename_publications_migration.php` — PostgreSQL 18 compatibility: do not attempt to drop NOT NULL constraints exposed as `pg_constraint` type `n` during the publication table rename; drop sequence defaults only. Place over `database/migrations/2024_11_22_142707_rename_digital_and_printed_catalog_tables_to_publications.php`.
-   - Copy `patches/env.example` to `.env` and adjust DB host/port; run `php artisan config:clear` and `php artisan migrate:fresh --force`. Seed the local pages/hours and create local `exhibitions` rows with `published=true` for every dataset exhibition ID (id = datahub_id, title from dataset) so ExhibitionController's publication check and augmented model lookup work. SQL/process: `psql ... -c "INSERT INTO exhibitions (...)"` per dataset record (see evidence), or a short equivalent artisan command.
-   - Frontend asset build (needed for `rev-manifest`/Twill assets): obtain the public style-variable file `https://styles-data.artic.edu/storage/variables.scss` (SHA-256 `7725a075920957bd1b84ea7d3b1b4967382b8fa4d8b98cbf5546b6305ebd47a3`), copy to `frontend/scss/setup/_styleVariables.scss`, and replace the three GitHub package dependencies in the disposable `package.json`/lock with the minimal local stubs in `patches/stubs/`:
-     - `closer-look` (`digital-labels-ui` repository returns 404)
-     - `digital-explorer` (repository uses an absent `.yalc` build layout for npm git installs; stubbed)
-     - `my-museum-tour` (same yalc layout; stubbed)
-     These components are only used on interactive-feature/museum-tour pages that are unavailable in the public dataset and are not part of the tested baseline route families. The stubs do not affect artwork/artist/gallery/department/exhibition/collection rendering. Run `npm install --ignore-scripts`, `npm run build`.
-   - Run `php artisan twill:build` to publish Twill's admin manifest (required by error/partial rendering even for public pages) and seed `PagesTableSeeder`/`HoursTableSeeder`.
-4. Start the deterministic local dataset adapter (Python stdlib HTTP server, no production API calls):
+Run commands from the migration repository root (`$REPO = nift-experiments/artic` or `artic-agent`) unless a step says otherwise. Use a disposable upstream copy at `/tmp/artic-baseline`; never edit the pinned upstream checkout in `artic-work/upstream/artic.edu`.
+
+1. Check out the pinned upstream source:
+   ```sh
+   git clone https://github.com/art-institute-of-chicago/artic.edu.git /tmp/artic-baseline
+   git -C /tmp/artic-baseline checkout 0d43699196b1bfc6cc2eec1899aae8a977013a38
+   ```
+2. Install PHP dependencies in `/tmp/artic-baseline` with the PHP wrapper that exposes `pdo_pgsql`, `dom`, `simplexml` and `gmp`:
+   ```sh
+   cd /tmp/artic-baseline
+   composer install --no-interaction --prefer-dist
+   php artisan package:discover
+   ```
+3. Apply the exact local-only adaptations from `$REPO/baseline/patches/` (all paths below are relative to `$REPO`; `$REPO` must be absolute when running from `/tmp/artic-baseline`):
+   ```sh
+   cp $REPO/baseline/patches/pgvector_create_vector_extension.php vendor/pgvector/pgvector/src/laravel/migrations/2022_08_03_000000_create_vector_extension.php
+   cp $REPO/baseline/patches/rename_publications_migration.php database/migrations/2024_11_22_142707_rename_digital_and_printed_catalog_tables_to_publications.php
+   cp $REPO/baseline/patches/env.example .env
+   # Edit .env for the local PostgreSQL cluster (example uses port 55432) and run:
+   php artisan key:generate --force
+   php artisan config:clear
+   php artisan migrate:fresh --force
+   php artisan db:seed --class=PagesTableSeeder --force
+   php artisan db:seed --class=HoursTableSeeder --force
+   ```
+   Seed the `exhibitions` table with every dataset exhibition so ExhibitionController's publication check and augmented lookup succeed:
+   ```sh
+   python3 $REPO/baseline/seed_exhibitions.py | psql -h 127.0.0.1 -p 55432 -U postgres -d artic -v ON_ERROR_STOP=1
+   ```
+   (`seed_exhibitions.py` reads `$REPO/.data/artic-api-data/json/exhibitions/`; run `scripts/fetch_data.py` first if needed.)
+4. Build the original frontend assets (needed for `rev-manifest`/Twill assets) in `/tmp/artic-baseline`:
+   ```sh
+   cp $REPO/baseline/patches/style-variables.scss frontend/scss/setup/_styleVariables.scss
+   cp $REPO/baseline/patches/package.json package.json
+   cp -r $REPO/baseline/patches/stubs stubs
+   npm install --ignore-scripts --no-audit --no-fund
+   NODE_ENV=production STYLES_SERVICE_URL=file:///tmp/artic-baseline/frontend/scss/setup/_styleVariables.scss npm run build
+   php artisan twill:build
+   ```
+   `baseline/patches/package.json` differs from upstream only by replacing three unavailable GitHub dependencies (`closer-look`, `digital-explorer`, `my-museum-tour`) with local `file:stubs/...` packages. `baseline/patches/stubs/` contains those minimal packages. `npm install` regenerates `package-lock.json` for the stubbed tree. The style-variable file is pinned from `https://styles-data.artic.edu/storage/variables.scss` (SHA-256 `7725a075920957bd1b84ea7d3b1b4967382b8fa4d8b98cbf5546b6305ebd47a3`).
+5. Start the deterministic local dataset adapter (Python stdlib HTTP server, no production API calls; builds ~140,127-record index in ~13 s):
    ```sh
    python3 baseline/api_adapter.py --port 18082
    ```
-   It serves the pinned JSON records for `/api/v1/{resource}/{id}`, list/id queries, artwork search filters used by artist/gallery/department pages, and generic empty responses for unavailable search/media endpoints. It builds a 140,127-record artwork index in ~13 seconds and uses ~500 MB RAM. The `api_adapter.py` expects the extracted dataset at `.data/artic-api-data` (adjust `ARTIC_DATA_DIR`/paths in the script as needed).
-5. Start the Laravel app with the router adapter (sets `HTTP_HOST=www.artic.edu` so the upstream `allowed_domains` route group matches with no port; serves clean paths):
+   It serves `/api/v1/{resource}/{id}`, list/id queries and artwork search filters from `.data/artic-api-data`; set `ARTIC_DATA_DIR` if the dataset lives elsewhere. It requires no production credentials.
+6. Start Laravel with the router adapter (sets `HTTP_HOST=www.artic.edu`; serves clean paths):
    ```sh
-   PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:18083 -t laravel/public baseline/patches/router.php
+   cp $REPO/baseline/patches/router.php /tmp/artic-baseline/router.php
+   cd /tmp/artic-baseline
+   PHP_CLI_SERVER_WORKERS=8 php -S 127.0.0.1:18083 -t public router.php
    ```
-6. Export and compare representative fixtures:
+   `router.php` locates `public/index.php` via `LARAVEL_PUBLIC` or the standard `laravel/public`/`public` locations.
+7. Export and compare the committed 260-route fixture set (route list committed at `baseline/representative-routes.jsonl`; baseline HTML fixtures themselves are not committed):
    ```sh
-   python3 baseline/export_baseline.py --routes-file ../generated/routes.jsonl \
-     --families artworks,artists,galleries,departments,exhibitions,collection \
-     --limit-per-family 2 --save-html --workers 4 --out-dir exports/test
-   python3 baseline/compare_baseline.py --manifest exports/.../export-manifest.json \
-     --baseline-html exports/... --migration-root . --out investigation/baseline-parity.json
+   cd $REPO
+   python3 baseline/export_baseline.py --base-url http://127.0.0.1:18083      --routes-file baseline/representative-routes.jsonl      --families artworks,artists,galleries,departments,exhibitions,collection      --limit-per-family 0 --save-html --workers 8 --out-dir /tmp/artic-baseline-export
+   python3 baseline/compare_baseline.py --manifest /tmp/artic-baseline-export/export-manifest.json      --baseline-html /tmp/artic-baseline-export --migration-root . --out investigation/baseline-parity.json
    ```
+   The committed `evidence/baseline/export-manifest.json` records SHA-256 hashes and response metadata for the 260-route run; regenerate it with the same command to compare independently. `evidence/baseline/parity-vs-*.json` can be regenerated from that run with `compare_baseline.py` and the built migration HTML in `public/`.
 
 ## What the original app does and what is unavailable locally
 
@@ -58,5 +88,7 @@ Local PHP packages `php8.5-pgsql`, `php8.5-xml`, `php8.5-gmp` were extracted fro
 - `api_adapter.py` — deterministic read-only API replacement backed by the pinned dataset.
 - `export_baseline.py` — configurable baseline export/measurement harness.
 - `compare_baseline.py` — baseline vs Nift content/metadata marker comparison.
-- `patches/` — exact local-only source/stub adaptations and router.
-- `../evidence/baseline/` — representative export manifest and parity JSON.
+- `seed_exhibitions.py` — emits idempotent SQL for all dataset exhibition IDs.
+- `representative-routes.jsonl` — committed 260-route stratified baseline fixture list.
+- `patches/` — exact local-only source adaptations, `package.json` stub override, `patches/stubs/` packages, `env.example`, router and style variables.
+- `../evidence/baseline/` — representative export manifest (with SHA-256 content hashes) and parity JSON.

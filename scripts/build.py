@@ -118,11 +118,14 @@ def main():
     args = ap.parse_args()
 
     total0 = time.perf_counter()
-    report = {"pipeline": "faithful artic", "nift_bin": nift_bin()}
+    report = {"pipeline": "agent-oriented artic", "nift_bin": nift_bin()}
     if args.cold:
         report["clean"] = clean_generated_outputs()
-    if not (ROOT / ".data/artic-api-data").exists():
+    data_root = Path(os.environ.get("ARTIC_DATA_DIR", ROOT / ".data"))
+    if not (data_root / "artic-api-data").exists():
         run([sys.executable, "scripts/fetch_data.py"])
+    elif not ((data_root / "provenance.json").exists() and (data_root / ".validated").exists()):
+        run([sys.executable, "scripts/fetch_data.py", "--validate-only"])
 
     if not args.skip_prepare:
         t0 = time.perf_counter()
@@ -134,11 +137,28 @@ def main():
     report["assets_publish"] = {"seconds": 0.0, "files": sum(1 for p in (PUBLIC / "assets").rglob("*") if p.is_file()), "note": "committed static assets already in public/assets"}
 
     t0 = time.perf_counter()
-    # Nift build: incremental by default after prepare; full render is nift build --all
-    proc = run([nift_bin(), "build"], capture_output=True, text=True)
+    # Nift full render (all pages) is deterministic and avoids incremental metadata scans in Nift v4.15
+    proc = run([nift_bin(), "build", "--all"], capture_output=True, text=True)
     report["nift_build"] = {"seconds": round(time.perf_counter() - t0, 3), "stdout_tail": proc.stdout.strip().splitlines()[-3:]}
 
     report["redirects"] = publish_redirects()
+
+    # Remove orphaned generated HTML left by prior route slugs (assets are untouched).
+    route_names = set()
+    with (GEN / "routes.jsonl").open() as f:
+        for line in f:
+            if line.strip():
+                route_names.add(json.loads(line)["name"])
+    pruned = 0
+    for hp in list(PUBLIC.rglob("*.html")):
+        rel = hp.relative_to(PUBLIC)
+        if rel.parts and rel.parts[0] == "assets":
+            continue
+        name = str(rel)[:-5]
+        if name not in route_names:
+            hp.unlink()
+            pruned += 1
+    report["pruned_stale_html"] = pruned
 
     if not args.skip_search:
         t0 = time.perf_counter()

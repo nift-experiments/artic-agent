@@ -63,10 +63,5 @@
   "path_length_rewrites": 465,
   "collisions": [],
   "generated_html_pages": 166512,
-  "changed_files": 166513,
-  "content_created": 0,
-  "stale_data_removed": 0,
-  "stale_content_removed": 0,
-  "prepared_seconds": 28.996,
   "note": "Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded."
 }

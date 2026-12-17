@@ -1,10 +1,10 @@
 {
-  "repository": "/home/nick/Repositories/nift/nift-experiments/artic",
+  "repository": "artic-agent",
   "verified_routes": 166512,
   "total_routes": 166512,
   "missing_pages": 0,
-  "total_html_bytes_sampled": 2973508543,
-  "average_html_bytes": 17857.6,
+  "total_html_bytes_sampled": 670418779,
+  "average_html_bytes": 4026.2,
   "families": {
     "artworks": 140127,
     "departments": 15,
@@ -35,8 +35,27 @@
   "issue_counts": {},
   "pages_with_issues": 0,
   "issue_examples": [],
+  "raw_dataset_checked_pages": 166445,
+  "img_tags_in_output": 0,
+  "external_img_tags_in_output": 0,
+  "index_and_redirect_issues": [],
+  "index_and_redirect_checks": {
+    "redirect_rules": 166001,
+    "search_index_counts": {
+      "artworks": 140127,
+      "artists": 15317,
+      "exhibitions": 6267,
+      "events": 2941,
+      "articles": 590,
+      "educator": 68,
+      "highlights": 52,
+      "pages": 217,
+      "press": 400,
+      "publications": 272
+    }
+  },
   "link_sample_pages": 1207,
-  "link_sample_total_links": 82473,
+  "link_sample_total_links": 23521,
   "broken_internal_links_unique": 8,
   "broken_internal_links_top": [
     {
@@ -99,7 +118,7 @@
   "redirects": 165536,
   "rewrites": 465,
   "nift_version_expected": "4.15.0",
-  "seconds": 13.87,
+  "seconds": 12.42,
   "comparison": {
     "route_sets_equal": true,
     "tracked_name_sets_equal": true,

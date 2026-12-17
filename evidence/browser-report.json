@@ -1,5 +1,14 @@
 {
+  "_meta": {
+    "playwright": "1.65.1",
+    "node": "v22.22.1",
+    "platform": "linux",
+    "generated_at": "2026-12-17T18:40:53.219Z",
+    "desktop": "1440x900",
+    "mobile": "390x844"
+  },
   "faithful": {
+    "base": "http://127.0.0.1:18081",
     "errors": [],
     "checks": {
       "artwork": {
@@ -31,10 +40,16 @@
         "status": 200,
         "cards": 120
       },
+      "eventsFilter": {
+        "status": 200,
+        "before": 60,
+        "visibleAfterFilter": 8
+      },
       "mobile": {
         "scrollWidth": 390,
         "innerWidth": 390,
-        "status": "A Sunday on La Grande Jatte — 1884"
+        "status": "A Sunday on La Grande Jatte — 1884",
+        "visibleNavLinks": 4
       },
       "legal": {
         "status": 200,
@@ -43,6 +58,7 @@
     }
   },
   "agent": {
+    "base": "http://127.0.0.1:18084",
     "errors": [],
     "checks": {
       "artwork": {
@@ -73,10 +89,16 @@
         "status": 200,
         "cards": 120
       },
+      "eventsFilter": {
+        "status": 200,
+        "before": 60,
+        "visibleAfterFilter": 8
+      },
       "mobile": {
         "scrollWidth": 390,
         "innerWidth": 390,
-        "status": "A Sunday on La Grande Jatte — 1884"
+        "status": "A Sunday on La Grande Jatte — 1884",
+        "visibleNavLinks": 5
       },
       "legal": {
         "status": 200,

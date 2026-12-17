@@ -105,9 +105,9 @@ INVESTIGATION = ROOT / "investigation"
 ALLOWED_TAGS = {
     "p", "br", "em", "strong", "i", "b", "a", "ul", "ol", "li", "h2", "h3",
     "h4", "h5", "blockquote", "table", "thead", "tbody", "tr", "td", "th",
-    "sup", "sub", "span", "hr", "figure", "figcaption", "img",
+    "sup", "sub", "span", "hr", "figure", "figcaption",
 }
-VOID_TAGS = {"br", "hr", "img"}
+VOID_TAGS = {"br", "hr"}
 
 
 class Sanitizer(HTMLParser):
@@ -134,9 +134,7 @@ class Sanitizer(HTMLParser):
                 if v.lower().startswith(("javascript:", "data:")):
                     continue
                 clean.append(("href", v))
-            elif tag == "img" and k == "src" and v and v.startswith(("https://", "http://")):
-                clean.append(("src", v))
-            elif k in {"title", "colspan", "rowspan", "alt", "width", "height"} and v is not None:
+            elif k in {"title", "colspan", "rowspan"} and v is not None:
                 clean.append((k, v))
         attr_s = "".join(f' {k}="{html.escape(str(v), quote=True)}"' for k, v in clean)
         if tag == "a" and any(k == "href" and v.startswith("http") for k, v in clean):
@@ -205,6 +203,12 @@ def plain_to_paragraphs(value: str) -> str:
 
 def esc(value) -> str:
     return html.escape("" if value is None else str(value), quote=True)
+
+
+def clean_title(value) -> str:
+    # Some dataset titles contain inline <em> markup; render their text safely.
+    text = html.unescape(re.sub(r"<[^>]+>", "", "" if value is None else str(value)))
+    return re.sub(r"\s+", " ", text).strip()
 
 
 def write_if_changed(path: Path, text: str) -> bool:
@@ -282,7 +286,7 @@ def artwork_worker(args):
     raw = load_json(Path(src_path))
     aid = raw["id"]
     raw_title = raw.get("title") or ""
-    title = raw_title or "Untitled"
+    title = clean_title(raw_title) or "Untitled"
     slug = title_slug(raw_title)
     if slug:
         name = f"artworks/{aid}/{slug}"
@@ -539,8 +543,14 @@ class Corpus:
             ctx["canonical_name"] = name
         ctx.setdefault("name", stored)
         ctx.setdefault("url", "/" + name)
+        if isinstance(ctx.get("title"), str):
+            ctx["title"] = clean_title(ctx["title"])
+        if isinstance(ctx.get("page_heading"), str):
+            ctx["page_heading"] = clean_title(ctx["page_heading"])
         ctx.setdefault("title", stored)
         ctx.setdefault("meta_title", ctx.get("title") or stored)
+        if isinstance(ctx.get("meta_title"), str):
+            ctx["meta_title"] = clean_title(ctx["meta_title"])
         ctx.setdefault("meta_description", "")
         ctx.setdefault("og_image", None)
         ctx.setdefault("family", "generic")
@@ -557,7 +567,7 @@ class Corpus:
 
 def make_card(item, subtitle=None, summary=None, date=None):
     url = item.get("url")
-    title = item.get("title") or ""
+    title = clean_title(item.get("title"))
     return {
         "title": title,
         "url": url,
@@ -585,10 +595,12 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     data_dir = data_root / "artic-api-data"
     if not data_dir.exists():
         raise SystemExit(f"dataset missing at {data_dir}; run scripts/fetch_data.py first")
-    if (data_root / "provenance.json").exists():
-        prov = load_json(data_root / "provenance.json")
-        if prov.get("archive_sha256") != DATASET_ARCHIVE_SHA or prov.get("version") != DATASET_VERSION:
-            raise SystemExit("dataset provenance does not match pinned revision")
+    if not (data_root / "provenance.json").exists():
+        raise SystemExit("dataset provenance missing; run scripts/fetch_data.py (or --validate-only) first")
+    prov = load_json(data_root / "provenance.json")
+    if (prov.get("archive_sha256") != DATASET_ARCHIVE_SHA or prov.get("version") != DATASET_VERSION
+            or prov.get("commit") != DATASET_COMMIT):
+        raise SystemExit("dataset provenance does not match pinned revision")
     if not (data_dir / "VERSION").exists() or (data_dir / "VERSION").read_text().strip() != DATASET_VERSION:
         raise SystemExit("dataset VERSION mismatch; run scripts/fetch_data.py")
 
@@ -718,16 +730,13 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
         name = f"artists/{aid}/{slug}"
         cards = by_artist[aid]
         desc = d.get("description") or ""
-        if desc:
-            desc_html = plain_to_paragraphs(desc)
-        else:
-            desc_html = ""
+        desc_html = sanitize_html(desc) if desc else ""
         dates = ""
         if d.get("birth_date") or d.get("death_date"):
             dates = f"{d.get('birth_date') or ''}–{d.get('death_date') or ''}".strip("–")
         ctx = {
             "family": "artist", "name": name, "url": "/" + name,
-            "title": d.get("title") or str(aid), "meta_title": d.get("title") or str(aid),
+            "title": clean_title(d.get("title")) or str(aid), "meta_title": clean_title(d.get("title")) or str(aid),
             "meta_description": "Artist",
             "id": aid, "slug": slug,
             "sort_title": d.get("sort_title") or "",
@@ -788,7 +797,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     current_ex, upcoming_ex, history_ex = [], [], []
     for d in exhibitions:
         eid = d["id"]
-        title = d.get("title") or f"Exhibition {eid}"
+        title = clean_title(d.get("title")) or f"Exhibition {eid}"
         slug = title_slug(title)
         name = f"exhibitions/{eid}/{slug}" if slug else f"exhibitions/{eid}"
         start_date = (d.get("aic_start_at") or "")[:10]
@@ -845,7 +854,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     history_ex.sort(key=sort_ex_key, reverse=True)
 
     def ex_card(d):
-        title = d.get("title") or f"Exhibition {d['id']}"
+        title = clean_title(d.get("title")) or f"Exhibition {d['id']}"
         slug = title_slug(title)
         name = f"exhibitions/{d['id']}/{slug}" if slug else f"exhibitions/{d['id']}"
         start_date = (d.get("aic_start_at") or "")[:10]
@@ -883,7 +892,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     ev_cards = []
     for d in events:
         eid = d["id"]
-        title = d.get("title") or f"Event {eid}"
+        title = clean_title(d.get("title")) or f"Event {eid}"
         slug = d.get("slug") or title_slug(title)
         name = f"events/{eid}/{slug}" if slug else f"events/{eid}"
         start_date = d.get("start_date") or ""
@@ -935,7 +944,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
         items = []
         for d in records:
             did = d["id"]
-            title = d.get("title") or f"{family} {did}"
+            title = clean_title(d.get("title")) or f"{family} {did}"
             slug = title_slug(title)
             if route_from_web_url:
                 name = clean_url_path(d.get("web_url"))
@@ -1049,7 +1058,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     pub_by_id = {}
     for d in digital_pubs:
         did = d["id"]
-        title = d.get("title") or f"Digital Publication {did}"
+        title = clean_title(d.get("title")) or f"Digital Publication {did}"
         slug = title_slug(title)
         name = clean_url_path(d.get("web_url")) or f"digital-publications/{did}/{slug}"
         pub_by_id[did] = {"record": d, "name": name, "title": title, "slug": slug,
@@ -1076,7 +1085,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
     dpa_records = c.load_endpoint("digital-publication-articles")
     for d in dpa_records:
         did = d["id"]
-        title = d.get("title") or f"Publication Article {did}"
+        title = clean_title(d.get("title")) or f"Publication Article {did}"
         slug = title_slug(title)
         pub_id = d.get("digital_publication_id")
         pub = pub_by_id.get(pub_id)
@@ -1258,9 +1267,9 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
         "<h2>Source code licence</h2>"
         "<p>The original artic.edu website source is licensed AGPL-3.0-or-later. This migration is a derivative work and is licensed AGPL-3.0-or-later. Upstream copyright and licence notices are preserved in the repository LICENSE and NOTICE files.</p>"
         "<h2>Data licences and attribution</h2>"
-        "<p>The public API dataset records carry their own licence notices, preserved per record in the JSON data and summarised on each page. Artwork metadata is CC0 1.0 except the description field, which is CC-BY 4.0; artists/agents and many museum records are CC0; places include CC-BY 4.0 and Getty Thesaurus of Geographic Names data under the ODC Attribution licence. Records from web/CMS endpoints may be protected by copyright and are used here for noncommercial educational and experimental purposes with attribution and notices retained. Consult each API record's license_text and license_links and <a href=\"https://www.artic.edu/terms\">artic.edu terms</a>.</p>"
+        "<p>The public API dataset records carry their own licence notices, preserved per record in the JSON data and summarised on each page. Artwork metadata is <a href=\"https://creativecommons.org/publicdomain/zero/1.0/\">CC0 1.0</a> except the description field, which is <a href=\"https://creativecommons.org/licenses/by/4.0/\">CC-BY 4.0</a>; artists/agents and many museum records are CC0; places include CC-BY 4.0 and <a href=\"https://www.opendatacommons.org/licenses/odbl/\">ODC Attribution</a> / Getty Thesaurus of Geographic Names data. Records from web/CMS endpoints may be protected by copyright and are used here for noncommercial educational and experimental purposes with attribution and notices retained. Consult each API record's license_text and license_links and <a href=\"https://www.artic.edu/terms\">artic.edu terms</a>.</p>"
         "<h2>Images and media</h2>"
-        "<p>No artwork image files are included in the dataset or redistributed by this experiment. Public-domain artwork images are referenced from the museum's public IIIF service using the image identifiers in the dataset. Rights-restricted images are intentionally not reproduced; a neutral placeholder is shown instead. Audio, video, downloadable catalogue files and other media are not redistributed.</p>"
+        "<p>No image files are included in the public API dataset or redistributed by this experiment. All image slots are neutral placeholders; no remote imagery is requested or hotlinked. Audio, video, downloadable catalogue files and other media are not redistributed.</p>"
         "<h2>Unavailable production functionality</h2>"
         "<p>The original artic.edu site is a Laravel and Twill CMS application with private PostgreSQL content, editorial blocks, events/ticketing, e-commerce, forms, email subscriptions, my-museum-tour, interactive features, kiosk and Mirador routes, authenticated previews, AI/embedding services and restricted media. Those services and private records are not part of the public dataset. Where upstream public navigation points to such routes, this experiment either reproduces dataset-backed content or retains an explicit placeholder page stating the limitation; it does not invent content.</p>"
         "<h2>Reproduction</h2>"
@@ -1310,7 +1319,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
         ctx = {
             "family": "unavailable", "name": path, "url": "/" + path,
             "title": title, "meta_title": title,
-            "meta_description": "This route exists on artic.edu but its content is maintained in the private Twix CMS and is unavailable in the public dataset.",
+            "meta_description": "This route exists on artic.edu but its content is maintained in the private Twill CMS and is unavailable in the public dataset.",
             "body_html": "", "has_body": False,
             "license_text": "Original page unavailable in the public dataset; see artic.edu.",
             "license_links": [], "id": 0, "slug": "",
@@ -1469,8 +1478,12 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None = 
         "prepared_seconds": round(time.perf_counter() - t0, 3),
         "note": "Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded.",
     }
-    write_if_changed(INVESTIGATION / "route-inventory-summary.json", json.dumps(summary, indent=2) + "\n")
-    print(json.dumps(summary, indent=2))
+    summary_doc = {
+        k: v for k, v in summary.items()
+        if k not in {"changed_files", "content_created", "stale_data_removed", "stale_content_removed", "prepared_seconds"}
+    }
+    write_if_changed(INVESTIGATION / "route-inventory-summary.json", json.dumps(summary_doc, indent=2) + "\n")
+    print(json.dumps(summary_doc, indent=2))
     return summary
 
 

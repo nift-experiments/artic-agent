@@ -9,7 +9,7 @@
     "galleries": 30
   },
   "title_match": 258,
-  "canonical_path_match": 258,
+  "canonical_path_match": 260,
   "description_match": 202,
   "markers_checked": 1002,
   "marker_missing_migration": 0,
@@ -64,12 +64,6 @@
       "kind": "description",
       "baseline": "",
       "migration": "Fragment"
-    },
-    {
-      "name": "artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri",
-      "kind": "canonical",
-      "baseline": "/artworks/231589/buch%C5%8Dh%C5%8D-sokuseki-ry%C5%8Dri",
-      "migration": "/artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri"
     },
     {
       "name": "artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri",
@@ -138,10 +132,16 @@
       "value": "England, Staffordshire"
     },
     {
-      "name": "artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-\u5927\u822c\u82e5\u6ce2\u7f85\u871c\u591a\u7d4c-chapter-485",
-      "kind": "canonical",
-      "baseline": "/artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-%E5%A4%A7%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%A4%9A%E7%B5%8C-chapter-485",
-      "migration": "/artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-\u5927\u822c\u82e5\u6ce2\u7f85\u871c\u591a\u7d4c-chapter-485"
+      "name": "exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+      "kind": "description",
+      "baseline": "",
+      "migration": "Radical Clay  celebrates 36 contemporary ceramic artists\u2014all women\u2014through 40 stunning, virtuosic pieces."
+    },
+    {
+      "name": "exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+      "kind": "marker_missing_baseline",
+      "marker": "short_description",
+      "value": "Radical Clay celebrates 36 contemporary ceramic artists\u2014all "
     }
   ],
   "note": "Baseline fixtures are a stratified representative set rendered by the original Laravel application through the local dataset adapter. Image URLs are present only in the baseline (Nift migrations intentionally emit placeholders)."

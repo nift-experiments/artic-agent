@@ -1,0 +1,10 @@
+# Benchmark harness
+
+Reproducible scripts for the controlled Linode measurements reported in `investigation/BENCHMARKS.md`.
+
+- `driver.py` — Linode instance creation, SSH/SCP, TTL metadata and deletion. Reads `LINODE_CLI_TOKEN` from the environment or `~/.bashrc` at runtime; no token is stored in the repository. Creates `g6-standard-4` (4 vCPU / 8 GiB) in `us-east` with on-instance audit tags and TTL.
+- `host_bench_lean.py` — build, scaling and incremental campaign on the host. Expects `artic-src.tar.gz`, `artic-agent-src.tar.gz`, `artic-api-data.tar.bz2` and the pinned Nift binary under `/root/in`; writes `/root/work/bench-results.json`.
+- `host_runtime.py` — static nginx vs reproduced Laravel/PHP-FPM/PostgreSQL runtime campaign (`wrk`, cold starts, footprint, process RSS). Expects `baseline-laravel.tar.gz`, `api_adapter.py`, `exhibitions.sql`, `frontend-icons.tar.gz` (the `frontend/icons` directory needed by the Blade header; extract from the pinned upstream checkout or skip if the baseline tarball already includes it) and the source trees under `/root/in` / `/root/work`; writes `/root/work/runtime-results.json`. The host sets `ARTIC_DATA_DIR=/root/data/artic-api-data` for the adapter and generates a fresh local Laravel APP_KEY in `.env`.
+- `host_core_bench.py` — earlier full campaign variant; its faithful pipeline samples were reused after the lean run replaced the expensive agent loop.
+
+Raw published results are in `evidence/benchmarks/bench-results.json` and `evidence/benchmarks/runtime-results.json`. The host script was snapshotted before the final verification-hardening commit; the measured host is unchanged and the small post-snapshot content fixes are noted in `investigation/BENCHMARKS.md`. The full-size incremental probes hit their 300 s cap and their child processes were cleaned up; the committed `host_bench_lean.py` now starts timed commands in a new session and kills the process group on timeout. Run the campaign from a disposable local clone; never commit the Linode token or the generated SSH private key (`bench/state/` is local only).

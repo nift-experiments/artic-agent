@@ -17,7 +17,7 @@ import sys
 import time
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import unquote, urlsplit
+from urllib.parse import quote, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 PUBLIC = ROOT / "public"
@@ -26,12 +26,14 @@ GEN = ROOT / "generated"
 
 def load_maps():
     routes = {}
+    route_names = set()
     p = GEN / "routes.jsonl"
     if p.exists():
         for line in p.read_text().splitlines():
             if line.strip():
                 r = json.loads(line)
                 routes[r["url"].rstrip("/") or "/"] = r["name"]
+                route_names.add(r["name"])
     redirects = {}
     p = GEN / "redirects.json"
     if p.exists():
@@ -41,13 +43,14 @@ def load_maps():
     p = GEN / "rewrites.json"
     if p.exists():
         rewrites = {k.rstrip("/") or "/": v for k, v in json.loads(p.read_text()).items()}
-    return routes, redirects, rewrites
+    return routes, redirects, rewrites, route_names
 
 
 class Handler(BaseHTTPRequestHandler):
     server_version = "NiftMigrationVerifier/1.0"
     protocol_version = "HTTP/1.1"
     routes = {}
+    route_names = set()
     redirects = {}
     rewrites = {}
 
@@ -75,8 +78,10 @@ class Handler(BaseHTTPRequestHandler):
         key = path.rstrip("/") or "/"
         if key in self.redirects:
             target = self.redirects[key]
+            ts = urlsplit(target)
+            target = quote(unquote(ts.path), safe="/:@!$&'()*+,;=-._~%") + (("?" + ts.query) if ts.query else "")
             if split.query:
-                target += "?" + split.query
+                target += ("&" if "?" in target else "?") + split.query
             self.send_response(301)
             self.send_header("Location", target)
             self.send_header("Content-Length", "0")
@@ -86,6 +91,8 @@ class Handler(BaseHTTPRequestHandler):
         if key in self.rewrites:
             target_key = self.rewrites[key].rstrip("/") or "/"
         name = self.routes.get(target_key)
+        if name is None and target_key.startswith("/") and target_key[1:] in self.route_names:
+            name = target_key[1:]
         file_path = None
         if name is not None:
             file_path = PUBLIC / (name + ".html")
@@ -140,7 +147,7 @@ def main():
     ap.add_argument("--port", type=int, default=8080)
     ap.add_argument("--host", default="127.0.0.1")
     args = ap.parse_args()
-    Handler.routes, Handler.redirects, Handler.rewrites = load_maps()
+    Handler.routes, Handler.redirects, Handler.rewrites, Handler.route_names = load_maps()
     httpd = ThreadingHTTPServer((args.host, args.port), Handler)
     print(f"serving {PUBLIC} on http://{args.host}:{args.port} ({len(Handler.routes)} routes, {len(Handler.redirects)} redirects, {len(Handler.rewrites)} rewrites)", flush=True)
     try:

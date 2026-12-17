@@ -326,7 +326,7 @@ Prefer documented Nift behaviour and the existing project structure over guessin
 - Dataset: `art-institute-of-chicago/api-data` commit `f013453f9e26990f9774e4e29b18329ee6a19266`, VERSION `056b459a3ed13e15563b74b359d5d8f3a52fc266`; archive SHA-256 `dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169`; pin enforced by `scripts/fetch_data.py`.
 - Nift: v4.15.0 release binary unchanged (`8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd`).
 - Canonical routes: 166,512 HTML pages; 165,536 redirects; 465 overlong-path rewrites; 19 honest CMS-only placeholder pages; zero route/redirect/rewrite/metadata mismatches against the companion migration.
-- Output: see `investigation/ROUTE-INVENTORY.md`, `investigation/verification-report.json`, `generated/build-report.json` and `investigation/BENCHMARKS.md`.
+- Output: see `investigation/ROUTE-INVENTORY.md`, `investigation/verification-report.json`, `investigation/BENCHMARKS.md` and ephemeral gitignored `generated/build-report.json` (recreate with `scripts/build.py`).
 
 ## Exact commands
 

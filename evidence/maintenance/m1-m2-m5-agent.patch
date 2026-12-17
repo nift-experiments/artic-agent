@@ -1,0 +1,94 @@
+diff --git a/scripts/prepare.py b/scripts/prepare.py
+index a900266..88cbf49 100644
+--- a/scripts/prepare.py
++++ b/scripts/prepare.py
+@@ -63,6 +63,7 @@ AGENT_ALLOW = {
+     "gallery": {"id", "slug", "floor", "number", "is_closed", "latitude", "longitude",
+                 "artwork_count", "artworks", "has_more", "collection_url", "license_text"},
+     "department": {"id", "slug", "artwork_count", "artworks", "has_more", "collection_url", "license_text"},
++    "classification": {"id", "slug", "artwork_count", "artworks", "has_more", "collection_url", "license_text"},
+     "exhibition": {"id", "slug", "status", "state", "date_display", "start", "end",
+                    "short_description_html", "has_description", "gallery_title", "artwork_ids", "license_text"},
+     "exhibitions_index": {"view", "total", "items", "has_more", "loading"},
+@@ -348,6 +349,10 @@ def artwork_worker(args):
+     elif title:
+         add("Title", esc(title))
+     add("Date", esc(raw.get("date_display")))
++    if raw.get("date_start") is not None:
++        add("Begin Date", esc(raw.get("date_start")))
++    if raw.get("date_end") is not None:
++        add("End Date", esc(raw.get("date_end")))
+     add("Place of Origin", esc(raw.get("place_of_origin")))
+     add("Medium", esc(raw.get("medium_display")))
+     add("Dimensions", esc(raw.get("dimensions")))
+@@ -466,6 +471,7 @@ def artwork_worker(args):
+         "artwork_type_title": raw.get("artwork_type_title") or "",
+         "has_thumbnail": raw.get("thumbnail") is not None,
+         "image_id": image_id,
++        "classification_ids": raw.get("classification_ids") or [],
+     }
+     search = {
+         "id": aid, "title": title, "url": url, "date_display": raw.get("date_display") or "",
+@@ -665,6 +671,7 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+     by_artist = defaultdict(list)
+     by_gallery = defaultdict(list)
+     by_dept = defaultdict(list)
++    by_classification = defaultdict(list)
+     for s in summaries:
+         card = {
+             "title": s["title"], "url": s["url"],
+@@ -677,6 +684,9 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+             by_gallery[s["gallery_id"]].append(card)
+         if s["department_id"] and not s["is_deaccessioned"]:
+             by_dept[s["department_id"]].append(card)
++        if not s["is_deaccessioned"]:
++            for cid in s.get("classification_ids") or []:
++                by_classification[str(cid)].append(card)
+ 
+     # ---- department terms ----
+     dept_terms = {}
+@@ -706,6 +716,35 @@ def prepare(force: bool = False, workers: int = 0, limit_artworks: int | None =
+         c.put_context(name, ctx)
+         c.add_route(name, ctx["title"], "templates/departments/show.html", "departments")
+ 
++    # ---- classification terms (new artwork classification pages) ----
++    class_terms = {}
++    for d in c.load_endpoint("category-terms"):
++        cid = str(d.get("id"))
++        if cid.startswith("TM-") and d.get("subtype") == "classification" and d.get("parent_id") is None:
++            class_terms[cid] = d
++    active_classes = sorted(cid for cid in class_terms if cid in by_classification and by_classification[cid])
++    for cid in active_classes:
++        d = class_terms[cid]
++        title = d.get("title") or cid
++        slug = title_slug(title) or cid.replace("-", "-")
++        name = f"classifications/{cid}/{slug}"
++        cards = by_classification[cid]
++        ctx = {
++            "family": "classification", "name": name, "url": "/" + name,
++            "title": title, "meta_title": title,
++            "meta_description": "Classification",
++            "id": cid, "slug": slug,
++            "artwork_count": len(cards),
++            "artworks": cards[:24],
++            "has_more": len(cards) > 24,
++            "collection_url": f"/collection?classification_ids={cid}",
++            "description_html": "",
++            "license_text": d.get("license_text") or "",
++            "license_links": d.get("license_links") or [],
++        }
++        c.put_context(name, ctx)
++        c.add_route(name, title, "templates/departments/show.html", "classifications")
++
+     # ---- artists (agents referenced by artworks or is_artist) ----
+     artist_ids = sorted({aid for s in summaries for aid in s["artist_ids"]})
+     for aid in artist_ids:
+diff --git a/templates/partials/foot.html b/templates/partials/foot.html
+index 56f3727..14efeea 100644
+--- a/templates/partials/foot.html
++++ b/templates/partials/foot.html
+@@ -1 +1 @@
+-</main><footer class="foot"><p><strong>Unofficial experiment.</strong> Static Nift migration from the Art Institute of Chicago public API dataset (api-data <code>f013453f9e26</code>). Data licences are preserved per record; restricted images are not reproduced. <a href="/legal">Licence and attribution notes</a>.</p></footer><script src="/assets/agent.js" defer></script></body></html>
+\ No newline at end of file
++</main><footer class="foot"><p class="snapshot">Data snapshot: <a href="/legal">api-data f013453f9e26 · 2026-12-13</a></p><p><strong>Unofficial experiment.</strong> Static Nift migration from the Art Institute of Chicago public API dataset (api-data <code>f013453f9e26</code>). Data licences are preserved per record; restricted images are not reproduced. <a href="/legal">Licence and attribution notes</a>.</p></footer><script src="/assets/agent.js" defer></script></body></html>
+\ No newline at end of file

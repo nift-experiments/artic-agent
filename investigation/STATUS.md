@@ -13,7 +13,7 @@ Resumable migration state. Read `AGENTS.md`, `MIGRATION.md`, `HANDOVER.md` first
 | 5 Authored content | done | deterministic full corpus 166,512 routes (140,127 artworks incl. deaccessioned; 15,317 artists; all other families); no artificial duplicates |
 | 6 Source compatibility | done | README/scripts: upstream slug port, sanitised HTML, canonical redirects/rewrites, image placeholder policy, baseline adapter |
 | 7 Route/content/render/browser/behaviour parity | done | `investigation/verification-report.json` (0 page issues, 0 metadata mismatches), `evidence/browser-report.json` (0 console errors), baseline parity JSON |
-| 8 Incremental correctness | done | single/batch/template/data update tests in `investigation/BENCHMARKS.md`/evidence; Nift v4.15 incremental metadata-scan bottleneck documented; outputs compared to full rebuild |
+| 8 Incremental correctness | done | no-op/single/batch/shared-template incremental timings on a 36,385-route subset in `investigation/BENCHMARKS.md`/evidence; full-size incremental probe timeout-bounded; Nift v4.15 metadata-scan bottleneck documented; production correctness gated by full verify/maintenance checks |
 | 9 Performance campaign | done | profiles + optimisations documented in `investigation/BENCHMARKS.md`; agent output/search index/templates optimised; Nift core observed unchanged |
 | 10 Final parity revalidation | done | final full builds + verify.py --compare; see `verification-report.json` |
 | 11 Final benchmark campaign | done | controlled Linode + local evidence in `investigation/BENCHMARKS.md`, `evidence/benchmarks/` |
@@ -24,7 +24,7 @@ Resumable migration state. Read `AGENTS.md`, `MIGRATION.md`, `HANDOVER.md` first
 
 - Significant retained/introduced islands and reasons: faithful retains upstream compiled CSS/JS front end (no React islands needed for static pages; original app.js supplies core behaviours + local site.js); agent uses no framework, hand-authored CSS/JS, native details elements, compact row-array indexes.
 - Profiles/hotspots: data preprocessing + Nift render + search index + Nift 4.15 incremental metadata scan at 166k tracked pages; details in `BENCHMARKS.md`.
-- General improvements: agent compact contexts (avg artwork context 2,845 vs 3,753 bytes), lean templates/assets, compact search index (54.5 MB vs 129.7 MB), output reduction 731.6 MB vs 3,117.1 MB, Nift full build 17.5 s vs 25.0 s (local; final controlled numbers in evidence).
+- General improvements: agent compact contexts (avg artwork context 2,845 vs 3,753 bytes), lean templates/assets, compact search index (54.5 MB vs 129.7 MB), final output 736.7 MB vs 3,117.2 MB, controlled 4-vCPU host Nift full build medians 76.8 s vs 102.5 s (workstation faster; see `BENCHMARKS.md`).
 - Deliberately deferred: Nift core changes forbidden; full baseline export for private CMS routes impossible; live search/media/ticketing services absent by design.
 
 ## Current
