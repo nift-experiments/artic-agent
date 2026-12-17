@@ -1,0 +1,87 @@
+{
+  "faithful": {
+    "errors": [],
+    "checks": {
+      "artwork": {
+        "status": 200,
+        "title": "A Sunday on La Grande Jatte — 1884 | The Art Institute of Chicago",
+        "h1": "A Sunday on La Grande Jatte — 1884",
+        "canonical": "/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+        "imgOrPh": 1,
+        "hasMeta": true,
+        "tabSwitched": "true"
+      },
+      "artist": {
+        "status": 200,
+        "h1": "Paul Cezanne",
+        "cards": 24
+      },
+      "collection": {
+        "status": 200,
+        "statusText": "14 artworks match · page 1 of 1 · index loaded from local static data",
+        "cards": 14,
+        "firstHref": "/artworks/20199/final-study-for-bathers-at-asnieres"
+      },
+      "search": {
+        "status": 200,
+        "statusText": "36 local records match “Seurat” · page 1 of 2",
+        "results": 20
+      },
+      "exhibitions": {
+        "status": 200,
+        "cards": 120
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "status": "A Sunday on La Grande Jatte — 1884"
+      },
+      "legal": {
+        "status": 200,
+        "h1": "Licence, attribution and experiment notes"
+      }
+    }
+  },
+  "agent": {
+    "errors": [],
+    "checks": {
+      "artwork": {
+        "status": 200,
+        "title": "A Sunday on La Grande Jatte — 1884 | The Art Institute of Chicago",
+        "h1": "A Sunday on La Grande Jatte — 1884",
+        "canonical": "/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+        "imgOrPh": 1,
+        "hasMeta": true
+      },
+      "artist": {
+        "status": 200,
+        "h1": "Paul Cezanne",
+        "cards": 24
+      },
+      "collection": {
+        "status": 200,
+        "statusText": "14 artworks match · page 1 of 1 · compact local index (140,127 rows, 24 fields)",
+        "cards": 14,
+        "firstHref": "/artworks/20199/final-study-for-bathers-at-asnieres"
+      },
+      "search": {
+        "status": 200,
+        "statusText": "36 local records match “Seurat” · page 1 of 2",
+        "results": 20
+      },
+      "exhibitions": {
+        "status": 200,
+        "cards": 120
+      },
+      "mobile": {
+        "scrollWidth": 390,
+        "innerWidth": 390,
+        "status": "A Sunday on La Grande Jatte — 1884"
+      },
+      "legal": {
+        "status": 200,
+        "h1": "Licence, attribution and experiment notes"
+      }
+    }
+  }
+}

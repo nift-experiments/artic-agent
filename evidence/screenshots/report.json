@@ -1,0 +1,150 @@
+{
+  "faithful": {
+    "home-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 4236,
+      "h1": "Discover art, artists, exhibitions and ideas."
+    },
+    "home-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 9784,
+      "h1": "Discover art, artists, exhibitions and ideas."
+    },
+    "artwork-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 3586,
+      "h1": "A Sunday on La Grande Jatte — 1884"
+    },
+    "artwork-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 5027,
+      "h1": "A Sunday on La Grande Jatte — 1884"
+    },
+    "artist-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 3263,
+      "h1": "Paul Cezanne"
+    },
+    "artist-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 11948,
+      "h1": "Paul Cezanne"
+    },
+    "collection-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 5043,
+      "h1": "The Collection"
+    },
+    "collection-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 21968,
+      "h1": "The Collection"
+    },
+    "search-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 2002,
+      "h1": "Search"
+    },
+    "search-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 4432,
+      "h1": "Search"
+    },
+    "exhibition-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 1525,
+      "h1": "Radical Clay: Contemporary Women Artists from Japan"
+    },
+    "exhibition-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 2705,
+      "h1": "Radical Clay: Contemporary Women Artists from Japan"
+    }
+  },
+  "agent": {
+    "home-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 3383,
+      "h1": "Discover art, artists, exhibitions and ideas."
+    },
+    "home-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 5141,
+      "h1": "Discover art, artists, exhibitions and ideas."
+    },
+    "artwork-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 2352,
+      "h1": "A Sunday on La Grande Jatte — 1884"
+    },
+    "artwork-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 3636,
+      "h1": "A Sunday on La Grande Jatte — 1884"
+    },
+    "artist-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 2065,
+      "h1": "Paul Cezanne"
+    },
+    "artist-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 3617,
+      "h1": "Paul Cezanne"
+    },
+    "collection-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 3681,
+      "h1": "The Collection"
+    },
+    "collection-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 7410,
+      "h1": "The Collection"
+    },
+    "search-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 2121,
+      "h1": "Search"
+    },
+    "search-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 3914,
+      "h1": "Search"
+    },
+    "exhibition-desktop": {
+      "scrollWidth": 1440,
+      "innerWidth": 1440,
+      "height": 900,
+      "h1": "Radical Clay: Contemporary Women Artists from Japan"
+    },
+    "exhibition-mobile": {
+      "scrollWidth": 390,
+      "innerWidth": 390,
+      "height": 844,
+      "h1": "Radical Clay: Contemporary Women Artists from Japan"
+    }
+  }
+}

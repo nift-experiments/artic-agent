@@ -1,0 +1,10 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<article class="work">
+<header class="work-head">@if(d.has_image){<figure><img src="$[attr_escape(d.image.url)]" alt="$[attr_escape(d.image.alt)]" width="$[attr_escape(d.image.width)]" height="$[attr_escape(d.image.height)]"></figure>}else{<div class="ph ph-lg">Image not reproduced (not in dataset / rights-restricted)</div>}<p class="kicker">$[html_escape(d.artwork_type_title)]</p><h1>$[html_escape(d.page_heading)]</h1>@if(d.artist_display){<p class="by">$[html_escape(d.artist_display)]</p>}@if(d.artists.size() > 0){<p class="by">@for(a : d.artists){<a href="$[attr_escape(a.url)]">$[html_escape(a.title)]</a>@if(!loop.last){, }}@if(d.date_display){ · $[html_escape(d.date_display)]}</p>}else if(d.date_display){<p class="by">$[html_escape(d.date_display)]</p>}<p class="status">$[html_escape(d.status_text)]@if(d.is_deaccessioned){ · Deaccessioned}@if(d.gallery){ · <a href="$[attr_escape(d.gallery.url)]">$[html_escape(d.gallery.title)]</a>}@if(d.department){ · <a href="$[attr_escape(d.department.url)]">$[html_escape(d.department.title)]</a>}</p></header>
+@if(d.has_description){<section class="prose">$[d.description_html]</section>}
+<details open class="rows"><summary>Overview</summary><dl>@for(r : d.tombstone_rows){<div><dt>$[html_escape(r.key)]</dt><dd>$[r.value]</dd></div>}</dl></details>
+@for(t : d.long_tabs){<details class="rows"><summary>$[html_escape(t.label)]</summary><div class="prose">$[t.html]</div></details>}
+@if(d.explore_links.size() > 0){<nav class="links" aria-label="Explore further"><h2>Explore further</h2>@for(l : d.explore_links){<a href="$[attr_escape(l.url)]">$[html_escape(l.label)]</a>}</nav>}
+<p class="lic">$[html_escape(d.license_text)] <a href="/legal">Licence notes</a>. Reference: $[html_escape(d.main_reference_number)].</p>
+@content
+</article>@input('templates/partials/foot.html')

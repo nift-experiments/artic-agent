@@ -1,0 +1,1 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')<article class="record"><h1>$[html_escape(d.title)]</h1><p class="lic">Unofficial Nift Labs experiment. <a href="/legal">Licence notes</a>.</p>@content</article>@input('templates/partials/foot.html')

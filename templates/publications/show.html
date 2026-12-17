@@ -1,0 +1,3 @@
+$[p := "generated/data/routes/" + page.name + ".json"]$[d := inject(p)]@input('templates/partials/head.html')
+<article class="record"><p class="kicker">Publication</p><h1>$[html_escape(d.title)]</h1>@if(d.has_body){<section class="prose">$[d.body_html]</section>}else{<p class="by">This record has no body text in the public API dataset.</p>}<p class="lic">$[html_escape(d.license_text)] Source: Art Institute of Chicago public API dataset. <a href="/legal">Licence notes</a>.</p>@content
+</article>@input('templates/partials/foot.html')

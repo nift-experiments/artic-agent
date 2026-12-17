@@ -1,0 +1,148 @@
+{
+  "baseline_pages_compared": 260,
+  "families": {
+    "artists": 53,
+    "artworks": 107,
+    "collection": 1,
+    "departments": 15,
+    "exhibitions": 54,
+    "galleries": 30
+  },
+  "title_match": 258,
+  "canonical_path_match": 258,
+  "description_match": 202,
+  "markers_checked": 1002,
+  "marker_missing_migration": 0,
+  "marker_missing_baseline": 24,
+  "markers_per_family": {
+    "artists": 53,
+    "artworks": 837,
+    "collection": 1,
+    "departments": 15,
+    "exhibitions": 66,
+    "galleries": 30
+  },
+  "examples": [
+    {
+      "name": "artists/25739/the-art-institute-of-chicago",
+      "kind": "title",
+      "baseline": "The Art Institute of Chicago | The Art Institute of Chicago",
+      "migration": "The Art Institute of Chicago"
+    },
+    {
+      "name": "artworks/104473/festival",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Artist unknown (Japanese, 18th century)"
+    },
+    {
+      "name": "artworks/130621/dancing-mother-goddess-varahi-with-mace-and-bull",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "India Madhya Pradesh"
+    },
+    {
+      "name": "artworks/15005/saint-john-the-baptist",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Nevers, France"
+    },
+    {
+      "name": "artworks/156520/fringe",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "France or Italy"
+    },
+    {
+      "name": "artworks/183465/cushion",
+      "kind": "description",
+      "baseline": "",
+      "migration": "Cushion"
+    },
+    {
+      "name": "artworks/2055/fragment",
+      "kind": "description",
+      "baseline": "",
+      "migration": "Fragment"
+    },
+    {
+      "name": "artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri",
+      "kind": "canonical",
+      "baseline": "/artworks/231589/buch%C5%8Dh%C5%8D-sokuseki-ry%C5%8Dri",
+      "migration": "/artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri"
+    },
+    {
+      "name": "artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri",
+      "kind": "description",
+      "baseline": "1803Ky\u014dwa 3",
+      "migration": "1803\nKy\u014dwa 3"
+    },
+    {
+      "name": "artworks/231589/buch\u014dh\u014d-sokuseki-ry\u014dri",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Katsushika Hokusai \u845b\u98fe \u5317\u658e Japanese, 1760-1849"
+    },
+    {
+      "name": "artworks/256450/flowers-and-butterflies",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Artist unknown Chinese"
+    },
+    {
+      "name": "artworks/267169/massacre-at-sharpeville-some-of-the-wounded-sit-around-waiting-for-the-ambulances-to-arrive",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Ian Berry British, 1934-2013"
+    },
+    {
+      "name": "artworks/272623",
+      "kind": "title",
+      "baseline": "Art Institute of Chicago | The Art Institute of Chicago",
+      "migration": "Untitled | The Art Institute of Chicago"
+    },
+    {
+      "name": "artworks/272623",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Artist unknown (Japanese)"
+    },
+    {
+      "name": "artworks/36224/wine-glass-and-cover",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "Bohemia, Czech Republic"
+    },
+    {
+      "name": "artworks/4967/banquet-cloth",
+      "kind": "description",
+      "baseline": "",
+      "migration": "Banquet Cloth"
+    },
+    {
+      "name": "artworks/55527/marrow-scoop",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "English, London"
+    },
+    {
+      "name": "artworks/64944/mirror-case-with-falconry-scene",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "French, Paris"
+    },
+    {
+      "name": "artworks/67418/plate",
+      "kind": "marker_missing_baseline",
+      "marker": "artist_display",
+      "value": "England, Staffordshire"
+    },
+    {
+      "name": "artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-\u5927\u822c\u82e5\u6ce2\u7f85\u871c\u591a\u7d4c-chapter-485",
+      "kind": "canonical",
+      "baseline": "/artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-%E5%A4%A7%E8%88%AC%E8%8B%A5%E6%B3%A2%E7%BE%85%E8%9C%9C%E5%A4%9A%E7%B5%8C-chapter-485",
+      "migration": "/artworks/89990/the-greater-sutra-of-the-perfection-of-wisdom-\u5927\u822c\u82e5\u6ce2\u7f85\u871c\u591a\u7d4c-chapter-485"
+    }
+  ],
+  "note": "Baseline fixtures are a stratified representative set rendered by the original Laravel application through the local dataset adapter. Image URLs are present only in the baseline (Nift migrations intentionally emit placeholders)."
+}
