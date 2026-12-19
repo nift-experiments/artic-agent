@@ -1,591 +1,591 @@
 {
-  "cold_start_curl": {
-    "faithful_static": [
-      "200 0.000380 40408",
-      "200 0.000276 40408",
-      "200 0.000478 40408"
-    ],
-    "agent_static": [
-      "200 0.000277 22816",
-      "200 0.000275 22816",
-      "200 0.000269 22816"
-    ],
-    "laravel": [
-      "200 1.499174 323186",
-      "200 0.264490 323186",
-      "200 0.205970 323186"
-    ]
+ "cold_start_curl": {
+  "faithful_static": [
+   "200 0.000380 40408",
+   "200 0.000276 40408",
+   "200 0.000478 40408"
+  ],
+  "agent_static": [
+   "200 0.000277 22816",
+   "200 0.000275 22816",
+   "200 0.000269 22816"
+  ],
+  "laravel": [
+   "200 1.499174 323186",
+   "200 0.264490 323186",
+   "200 0.205970 323186"
+  ]
+ },
+ "load": {
+  "faithful_static:artwork": {
+   "name": "faithful_static:artwork",
+   "url": "http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 50454.48,
+   "transfer_per_sec": "1.91GB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.88,
+   "latency_p99_ms": 2.86,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 212.9,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   449.61us  628.81us  13.86ms   92.89%\n    Req/Sec    25.50k     5.04k   42.73k    71.14%\n  Latency Distribution\n     50%  263.00us\n     75%  515.00us\n     90%    0.88ms\n     99%    2.86ms\n  509618 requests in 10.10s, 19.29GB read\nRequests/sec:  50454.48\nTransfer/sec:      1.91GB\n",
+   "rc": 0
   },
-  "load": {
-    "faithful_static:artwork": {
-      "name": "faithful_static:artwork",
-      "url": "http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 50454.48,
-      "transfer_per_sec": "1.91GB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.88,
-      "latency_p99_ms": 2.86,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 212.9,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   449.61us  628.81us  13.86ms   92.89%\n    Req/Sec    25.50k     5.04k   42.73k    71.14%\n  Latency Distribution\n     50%  263.00us\n     75%  515.00us\n     90%    0.88ms\n     99%    2.86ms\n  509618 requests in 10.10s, 19.29GB read\nRequests/sec:  50454.48\nTransfer/sec:      1.91GB\n",
-      "rc": 0
-    },
-    "faithful_static:artist": {
-      "name": "faithful_static:artist",
-      "url": "http://127.0.0.1:8080/artists/40482/paul-cezanne",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 51751.84,
-      "transfer_per_sec": "1.34GB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.9,
-      "latency_p99_ms": 2.52,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 221.0,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   428.60us  512.89us  15.07ms   90.67%\n    Req/Sec    26.03k     3.85k   37.16k    65.50%\n  Latency Distribution\n     50%  255.00us\n     75%  501.00us\n     90%    0.90ms\n     99%    2.52ms\n  517604 requests in 10.00s, 13.36GB read\nRequests/sec:  51751.84\nTransfer/sec:      1.34GB\n",
-      "rc": 0
-    },
-    "faithful_static:gallery": {
-      "name": "faithful_static:gallery",
-      "url": "http://127.0.0.1:8080/galleries/2/east-garden-at-columbus-drive",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 54710.59,
-      "transfer_per_sec": "681.73MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 1.01,
-      "latency_p99_ms": 2.8,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 228.5,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   448.45us  574.16us  12.54ms   90.24%\n    Req/Sec    27.50k     4.34k   40.99k    72.00%\n  Latency Distribution\n     50%  249.00us\n     75%  506.00us\n     90%    1.01ms\n     99%    2.80ms\n  547356 requests in 10.00s, 6.66GB read\nRequests/sec:  54710.59\nTransfer/sec:    681.73MB\n",
-      "rc": 0
-    },
-    "faithful_static:exhibition": {
-      "name": "faithful_static:exhibition",
-      "url": "http://127.0.0.1:8080/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 40360.65,
-      "transfer_per_sec": "477.98MB",
-      "latency_avg_ms": 1.17,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 2.2,
-      "latency_p99_ms": 16.69,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 213.0,
-        "php-fpm": 0.1,
-        "api_adapter": 0.0,
-        "postgres": 0.1
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.17ms    3.06ms  51.54ms   94.06%\n    Req/Sec    20.43k     9.17k   35.83k    58.50%\n  Latency Distribution\n     50%  337.00us\n     75%  781.00us\n     90%    2.20ms\n     99%   16.69ms\n  407448 requests in 10.10s, 4.71GB read\nRequests/sec:  40360.65\nTransfer/sec:    477.98MB\n",
-      "rc": 0
-    },
-    "faithful_static:home": {
-      "name": "faithful_static:home",
-      "url": "http://127.0.0.1:8080/",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 47013.75,
-      "transfer_per_sec": "1.36GB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.98,
-      "latency_p99_ms": 2.65,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 227.1,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   468.72us  514.87us   8.61ms   90.09%\n    Req/Sec    23.64k     4.11k   38.11k    73.50%\n  Latency Distribution\n     50%  297.00us\n     75%  562.00us\n     90%    0.98ms\n     99%    2.65ms\n  470469 requests in 10.01s, 13.66GB read\nRequests/sec:  47013.75\nTransfer/sec:      1.36GB\n",
-      "rc": 0
-    },
-    "faithful_static:collection": {
-      "name": "faithful_static:collection",
-      "url": "http://127.0.0.1:8080/collection",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 48248.58,
-      "transfer_per_sec": "2.15GB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.86,
-      "latency_p99_ms": 2.54,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 208.1,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/collection\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   427.45us  479.98us   9.39ms   90.97%\n    Req/Sec    24.37k     4.46k   34.89k    65.17%\n  Latency Distribution\n     50%  270.00us\n     75%  500.00us\n     90%    0.86ms\n     99%    2.54ms\n  487317 requests in 10.10s, 21.74GB read\nRequests/sec:  48248.58\nTransfer/sec:      2.15GB\n",
-      "rc": 0
-    },
-    "agent_static:artwork": {
-      "name": "agent_static:artwork",
-      "url": "http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 53834.31,
-      "transfer_per_sec": "1.16GB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.89,
-      "latency_p99_ms": 2.54,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 220.4,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   422.22us  496.14us  12.22ms   90.50%\n    Req/Sec    27.07k     5.00k   38.24k    69.50%\n  Latency Distribution\n     50%  256.00us\n     75%  493.00us\n     90%    0.89ms\n     99%    2.54ms\n  538398 requests in 10.00s, 11.56GB read\nRequests/sec:  53834.31\nTransfer/sec:      1.16GB\n",
-      "rc": 0
-    },
-    "agent_static:artist": {
-      "name": "agent_static:artist",
-      "url": "http://127.0.0.1:8081/artists/40482/paul-cezanne",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 59152.49,
-      "transfer_per_sec": "428.39MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.9,
-      "latency_p99_ms": 2.7,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 246.4,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   423.15us  529.32us  10.11ms   90.63%\n    Req/Sec    29.74k     3.98k   40.08k    74.00%\n  Latency Distribution\n     50%  245.00us\n     75%  469.00us\n     90%    0.90ms\n     99%    2.70ms\n  592124 requests in 10.01s, 4.19GB read\nRequests/sec:  59152.49\nTransfer/sec:    428.39MB\n",
-      "rc": 0
-    },
-    "agent_static:gallery": {
-      "name": "agent_static:gallery",
-      "url": "http://127.0.0.1:8081/galleries/2/east-garden-at-columbus-drive",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 61092.19,
-      "transfer_per_sec": "151.01MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": null,
-      "latency_p99_ms": 2.56,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 252.3,
-        "php-fpm": 0.0,
-        "api_adapter": 0.1,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   399.22us  479.72us   7.73ms   90.87%\n    Req/Sec    30.71k     3.58k   39.51k    70.00%\n  Latency Distribution\n     50%  250.00us\n     75%  440.00us\n     90%  821.00us\n     99%    2.56ms\n  611126 requests in 10.00s, 1.48GB read\nRequests/sec:  61092.19\nTransfer/sec:    151.01MB\n",
-      "rc": 0
-    },
-    "agent_static:exhibition": {
-      "name": "agent_static:exhibition",
-      "url": "http://127.0.0.1:8081/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 58646.18,
-      "transfer_per_sec": "130.43MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.9,
-      "latency_p99_ms": 2.58,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 245.2,
-        "php-fpm": 0.0,
-        "api_adapter": 0.1,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   412.21us  492.25us   6.00ms   90.08%\n    Req/Sec    29.49k     3.18k   39.58k    70.00%\n  Latency Distribution\n     50%  246.00us\n     75%  477.00us\n     90%    0.90ms\n     99%    2.58ms\n  586792 requests in 10.01s, 1.27GB read\nRequests/sec:  58646.18\nTransfer/sec:    130.43MB\n",
-      "rc": 0
-    },
-    "agent_static:home": {
-      "name": "agent_static:home",
-      "url": "http://127.0.0.1:8081/",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 49339.23,
-      "transfer_per_sec": "549.21MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 1.06,
-      "latency_p99_ms": 2.74,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 247.3,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   478.31us  546.21us   9.73ms   89.44%\n    Req/Sec    24.79k     2.47k   31.35k    69.00%\n  Latency Distribution\n     50%  294.00us\n     75%  569.00us\n     90%    1.06ms\n     99%    2.74ms\n  493549 requests in 10.00s, 5.37GB read\nRequests/sec:  49339.23\nTransfer/sec:    549.21MB\n",
-      "rc": 0
-    },
-    "agent_static:collection": {
-      "name": "agent_static:collection",
-      "url": "http://127.0.0.1:8081/collection",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 52943.82,
-      "transfer_per_sec": "867.89MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": 0.9,
-      "latency_p99_ms": 2.56,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 221.2,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.1
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/collection\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   423.89us  482.04us   7.93ms   90.09%\n    Req/Sec    26.73k     4.96k   45.73k    69.15%\n  Latency Distribution\n     50%  253.00us\n     75%  501.00us\n     90%    0.90ms\n     99%    2.56ms\n  534738 requests in 10.10s, 8.56GB read\nRequests/sec:  52943.82\nTransfer/sec:    867.89MB\n",
-      "rc": 0
-    },
-    "laravel:artwork": {
-      "name": "laravel:artwork",
-      "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 15.47,
-      "transfer_per_sec": "4.77MB",
-      "latency_avg_ms": 1220.0,
-      "latency_p50_ms": 1220.0,
-      "latency_p90_ms": 1470.0,
-      "latency_p99_ms": 1700.0,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 1.9,
-        "php-fpm": 295.0,
-        "api_adapter": 0.0,
-        "postgres": 1.9
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.22s   225.94ms   1.80s    76.77%\n    Req/Sec     9.21      5.33    30.00     73.50%\n  Latency Distribution\n     50%    1.22s \n     75%    1.34s \n     90%    1.47s \n     99%    1.70s \n  155 requests in 10.02s, 47.86MB read\nRequests/sec:     15.47\nTransfer/sec:      4.77MB\n",
-      "rc": 0
-    },
-    "laravel:artist": {
-      "name": "laravel:artist",
-      "url": "http://127.0.0.1:8082/artists/40482/paul-cezanne",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 29.12,
-      "transfer_per_sec": "5.63MB",
-      "latency_avg_ms": 666.81,
-      "latency_p50_ms": 624.78,
-      "latency_p90_ms": 728.61,
-      "latency_p99_ms": 1550.0,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 2.7,
-        "php-fpm": 322.0,
-        "api_adapter": 0.0,
-        "postgres": 1.9
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   666.81ms  183.62ms   1.58s    92.62%\n    Req/Sec    16.79      8.16    50.00     80.62%\n  Latency Distribution\n     50%  624.78ms\n     75%  664.44ms\n     90%  728.61ms\n     99%    1.55s \n  292 requests in 10.03s, 56.41MB read\nRequests/sec:     29.12\nTransfer/sec:      5.63MB\n",
-      "rc": 0
-    },
-    "laravel:gallery": {
-      "name": "laravel:gallery",
-      "url": "http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 37.93,
-      "transfer_per_sec": "6.41MB",
-      "latency_avg_ms": 514.73,
-      "latency_p50_ms": 496.57,
-      "latency_p90_ms": 564.33,
-      "latency_p99_ms": 986.45,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 2.7,
-        "php-fpm": 325.3,
-        "api_adapter": 0.0,
-        "postgres": 2.6
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   514.73ms   84.03ms   1.06s    94.23%\n    Req/Sec    21.22     10.78    50.00     62.57%\n  Latency Distribution\n     50%  496.57ms\n     75%  523.95ms\n     90%  564.33ms\n     99%  986.45ms\n  380 requests in 10.02s, 64.21MB read\nRequests/sec:     37.93\nTransfer/sec:      6.41MB\n",
-      "rc": 0
-    },
-    "laravel:exhibition": {
-      "name": "laravel:exhibition",
-      "url": "http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 31.06,
-      "transfer_per_sec": "5.24MB",
-      "latency_avg_ms": 626.97,
-      "latency_p50_ms": 614.22,
-      "latency_p90_ms": 698.0,
-      "latency_p99_ms": 937.63,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 2.3,
-        "php-fpm": 306.1,
-        "api_adapter": 0.0,
-        "postgres": 2.6
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   626.97ms   75.84ms   1.04s    83.28%\n    Req/Sec    19.25     11.37    50.00     75.18%\n  Latency Distribution\n     50%  614.22ms\n     75%  659.22ms\n     90%  698.00ms\n     99%  937.63ms\n  311 requests in 10.01s, 52.44MB read\nRequests/sec:     31.06\nTransfer/sec:      5.24MB\n",
-      "rc": 0
-    },
-    "faithful_static:artwork-c100": {
-      "name": "faithful_static:artwork-c100",
-      "url": "http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 4,
-      "connections": 100,
-      "duration_s": 10,
-      "requests_per_sec": 52975.38,
-      "transfer_per_sec": "2.01GB",
-      "latency_avg_ms": 1.89,
-      "latency_p50_ms": 1.54,
-      "latency_p90_ms": 3.79,
-      "latency_p99_ms": 7.61,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 208.8,
-        "php-fpm": -524.0,
-        "api_adapter": 0.0,
-        "postgres": 0.0
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.89ms    1.58ms  18.07ms   78.38%\n    Req/Sec    13.32k     3.47k   26.80k    81.75%\n  Latency Distribution\n     50%    1.54ms\n     75%    2.61ms\n     90%    3.79ms\n     99%    7.61ms\n  531823 requests in 10.04s, 20.13GB read\nRequests/sec:  52975.38\nTransfer/sec:      2.01GB\n",
-      "rc": 0
-    },
-    "agent_static:artwork-c100": {
-      "name": "agent_static:artwork-c100",
-      "url": "http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 4,
-      "connections": 100,
-      "duration_s": 10,
-      "requests_per_sec": 46113.46,
-      "transfer_per_sec": "0.99GB",
-      "latency_avg_ms": 3.08,
-      "latency_p50_ms": 1.79,
-      "latency_p90_ms": 6.02,
-      "latency_p99_ms": 24.57,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 241.8,
-        "php-fpm": 0.0,
-        "api_adapter": 0.0,
-        "postgres": 0.1
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     3.08ms    4.47ms  59.98ms   92.01%\n    Req/Sec    11.69k     3.79k   22.62k    70.53%\n  Latency Distribution\n     50%    1.79ms\n     75%    3.07ms\n     90%    6.02ms\n     99%   24.57ms\n  464442 requests in 10.07s, 9.97GB read\nRequests/sec:  46113.46\nTransfer/sec:      0.99GB\n",
-      "rc": 0
-    },
-    "laravel:artwork-c100": {
-      "name": "laravel:artwork-c100",
-      "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 4,
-      "connections": 100,
-      "duration_s": 10,
-      "requests_per_sec": 17.75,
-      "transfer_per_sec": "5.48MB",
-      "latency_avg_ms": 1140.0,
-      "latency_p50_ms": 1260.0,
-      "latency_p90_ms": 1880.0,
-      "latency_p99_ms": 2000.0,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 2.0,
-        "php-fpm": 295.6,
-        "api_adapter": 0.0,
-        "postgres": 2.2
-      },
-      "raw_tail": "ttp://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.14s   547.44ms   2.00s    60.00%\n    Req/Sec    11.88      7.24    40.00     58.26%\n  Latency Distribution\n     50%    1.26s \n     75%    1.59s \n     90%    1.88s \n     99%    2.00s \n  178 requests in 10.03s, 54.96MB read\n  Socket errors: connect 0, read 0, write 0, timeout 148\nRequests/sec:     17.75\nTransfer/sec:      5.48MB\n",
-      "rc": 0,
-      "socket_timeouts": 148,
-      "wrk_requests_sample": 178
-    },
-    "laravel_uncached:artwork": {
-      "name": "laravel_uncached:artwork",
-      "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 2.7,
-      "transfer_per_sec": "852.26KB",
-      "latency_avg_ms": 1270.0,
-      "latency_p50_ms": 1140.0,
-      "latency_p90_ms": 1510.0,
-      "latency_p99_ms": 1510.0,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 0.2,
-        "php-fpm": 53.6,
-        "api_adapter": 76.8,
-        "postgres": 1.4
-      },
-      "raw_tail": " @ http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.27s   214.02ms   1.51s    66.67%\n    Req/Sec     3.80      4.40    10.00     70.00%\n  Latency Distribution\n     50%    1.14s \n     75%    1.51s \n     90%    1.51s \n     99%    1.51s \n  27 requests in 10.02s, 8.34MB read\n  Socket errors: connect 0, read 0, write 0, timeout 24\nRequests/sec:      2.70\nTransfer/sec:    852.26KB\n",
-      "rc": 0,
-      "socket_timeouts": 24,
-      "wrk_requests_sample": 27
-    },
-    "laravel_uncached:artist": {
-      "name": "laravel_uncached:artist",
-      "url": "http://127.0.0.1:8082/artists/40482/paul-cezanne",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 1.9,
-      "transfer_per_sec": "375.09KB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": null,
-      "latency_p99_ms": null,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 0.1,
-        "php-fpm": 56.9,
-        "api_adapter": 86.4,
-        "postgres": -0.5
-      },
-      "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.00us    0.00us   0.00us    -nan%\n    Req/Sec     5.13      4.93    19.00     73.33%\n  Latency Distribution\n     50%    0.00us\n     75%    0.00us\n     90%    0.00us\n     99%    0.00us\n  19 requests in 10.02s, 3.67MB read\n  Socket errors: connect 0, read 0, write 0, timeout 19\nRequests/sec:      1.90\nTransfer/sec:    375.09KB\n",
-      "rc": 0,
-      "socket_timeouts": 19,
-      "wrk_requests_sample": 19
-    },
-    "laravel_uncached:gallery": {
-      "name": "laravel_uncached:gallery",
-      "url": "http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 5.26,
-      "transfer_per_sec": "0.89MB",
-      "latency_avg_ms": null,
-      "latency_p50_ms": null,
-      "latency_p90_ms": null,
-      "latency_p99_ms": null,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 0.7,
-        "php-fpm": 84.5,
-        "api_adapter": 98.4,
-        "postgres": 1.1
-      },
-      "raw_tail": "s test @ http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.00us    0.00us   0.00us    -nan%\n    Req/Sec     7.70      7.12    30.00     74.42%\n  Latency Distribution\n     50%    0.00us\n     75%    0.00us\n     90%    0.00us\n     99%    0.00us\n  53 requests in 10.07s, 8.96MB read\n  Socket errors: connect 0, read 0, write 0, timeout 53\nRequests/sec:      5.26\nTransfer/sec:      0.89MB\n",
-      "rc": 0,
-      "socket_timeouts": 53,
-      "wrk_requests_sample": 53
-    },
-    "laravel_uncached:exhibition": {
-      "name": "laravel_uncached:exhibition",
-      "url": "http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
-      "threads": 2,
-      "connections": 20,
-      "duration_s": 10,
-      "requests_per_sec": 24.75,
-      "transfer_per_sec": "4.17MB",
-      "latency_avg_ms": 712.7,
-      "latency_p50_ms": 663.65,
-      "latency_p90_ms": 765.78,
-      "latency_p99_ms": 1880.0,
-      "latency_max_ms": null,
-      "cpu_percent_by_group": {
-        "nginx": 2.0,
-        "php-fpm": 263.6,
-        "api_adapter": 19.7,
-        "postgres": 2.3
-      },
-      "raw_tail": "2/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   712.70ms  215.42ms   1.96s    95.04%\n    Req/Sec    18.15     11.61    50.00     55.36%\n  Latency Distribution\n     50%  663.65ms\n     75%  712.91ms\n     90%  765.78ms\n     99%    1.88s \n  248 requests in 10.02s, 41.81MB read\n  Socket errors: connect 0, read 0, write 0, timeout 12\nRequests/sec:     24.75\nTransfer/sec:      4.17MB\n",
-      "rc": 0,
-      "socket_timeouts": 12,
-      "wrk_requests_sample": 248
-    }
+  "faithful_static:artist": {
+   "name": "faithful_static:artist",
+   "url": "http://127.0.0.1:8080/artists/40482/paul-cezanne",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 51751.84,
+   "transfer_per_sec": "1.34GB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.9,
+   "latency_p99_ms": 2.52,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 221.0,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   428.60us  512.89us  15.07ms   90.67%\n    Req/Sec    26.03k     3.85k   37.16k    65.50%\n  Latency Distribution\n     50%  255.00us\n     75%  501.00us\n     90%    0.90ms\n     99%    2.52ms\n  517604 requests in 10.00s, 13.36GB read\nRequests/sec:  51751.84\nTransfer/sec:      1.34GB\n",
+   "rc": 0
   },
-  "process_rss_peak_mb": {
-    "nginx": 32.2,
-    "php-fpm": 390.7,
-    "api_adapter": 529.4,
-    "postgres": 248.1
+  "faithful_static:gallery": {
+   "name": "faithful_static:gallery",
+   "url": "http://127.0.0.1:8080/galleries/2/east-garden-at-columbus-drive",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 54710.59,
+   "transfer_per_sec": "681.73MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 1.01,
+   "latency_p99_ms": 2.8,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 228.5,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   448.45us  574.16us  12.54ms   90.24%\n    Req/Sec    27.50k     4.34k   40.99k    72.00%\n  Latency Distribution\n     50%  249.00us\n     75%  506.00us\n     90%    1.01ms\n     99%    2.80ms\n  547356 requests in 10.00s, 6.66GB read\nRequests/sec:  54710.59\nTransfer/sec:    681.73MB\n",
+   "rc": 0
   },
-  "process_rss_idle_mb": {
-    "nginx": 32.2,
-    "php-fpm": 390.7,
-    "api_adapter": 529.4,
-    "postgres": 98.3
+  "faithful_static:exhibition": {
+   "name": "faithful_static:exhibition",
+   "url": "http://127.0.0.1:8080/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 40360.65,
+   "transfer_per_sec": "477.98MB",
+   "latency_avg_ms": 1.17,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 2.2,
+   "latency_p99_ms": 16.69,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 213.0,
+    "php-fpm": 0.1,
+    "api_adapter": 0.0,
+    "postgres": 0.1
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.17ms    3.06ms  51.54ms   94.06%\n    Req/Sec    20.43k     9.17k   35.83k    58.50%\n  Latency Distribution\n     50%  337.00us\n     75%  781.00us\n     90%    2.20ms\n     99%   16.69ms\n  407448 requests in 10.10s, 4.71GB read\nRequests/sec:  40360.65\nTransfer/sec:    477.98MB\n",
+   "rc": 0
   },
-  "footprint": {
-    "faithful_static": {
-      "total_bytes": 4010565837,
-      "public_bytes": 2975619368,
-      "assets_bytes": 2110825,
-      "runtime_requirements": [
-        "nginx static only (no PHP, no database, no Node)"
-      ]
-    },
-    "agent_static": {
-      "total_bytes": 1498059459,
-      "public_bytes": 665309266,
-      "assets_bytes": 23645,
-      "runtime_requirements": [
-        "nginx static only (no PHP, no database, no Node)"
-      ]
-    },
-    "baseline_laravel": {
-      "total_bytes": 405247344,
-      "vendor_bytes": 385999710,
-      "public_bytes": 12685547,
-      "db_size_bytes": 26498751,
-      "runtime_requirements": [
-        "nginx",
-        "php-fpm 8.5 + extensions (pgsql, xml, gmp, mbstring, curl, zip, intl, bcmath)",
-        "PostgreSQL",
-        "local dataset adapter (or production API)",
-        "API file cache"
-      ]
-    }
+  "faithful_static:home": {
+   "name": "faithful_static:home",
+   "url": "http://127.0.0.1:8080/",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 47013.75,
+   "transfer_per_sec": "1.36GB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.98,
+   "latency_p99_ms": 2.65,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 227.1,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   468.72us  514.87us   8.61ms   90.09%\n    Req/Sec    23.64k     4.11k   38.11k    73.50%\n  Latency Distribution\n     50%  297.00us\n     75%  562.00us\n     90%    0.98ms\n     99%    2.65ms\n  470469 requests in 10.01s, 13.66GB read\nRequests/sec:  47013.75\nTransfer/sec:      1.36GB\n",
+   "rc": 0
   },
-  "deployment": {
-    "nift_binary_bytes": 11073208,
-    "python_version": "Python 3.14.4",
-    "php_version": "PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)",
-    "nginx_version": "nginx version: nginx/1.28.3 (Ubuntu)",
-    "static_servers": 2,
-    "laravel_processes": "nginx + php-fpm pool + PostgreSQL + API adapter"
+  "faithful_static:collection": {
+   "name": "faithful_static:collection",
+   "url": "http://127.0.0.1:8080/collection",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 48248.58,
+   "transfer_per_sec": "2.15GB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.86,
+   "latency_p99_ms": 2.54,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 208.1,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/collection\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   427.45us  479.98us   9.39ms   90.97%\n    Req/Sec    24.37k     4.46k   34.89k    65.17%\n  Latency Distribution\n     50%  270.00us\n     75%  500.00us\n     90%    0.86ms\n     99%    2.54ms\n  487317 requests in 10.10s, 21.74GB read\nRequests/sec:  48248.58\nTransfer/sec:      2.15GB\n",
+   "rc": 0
   },
-  "process_rss_sampling_note": "Peak sampled process-group RSS across the load campaign (0.25 s sampling; worker pools stay warm). Groups are separate process groups, not a single summed process tree.",
-  "wrk_note": "wrk -t2 -c20 -d10s for per-page runs; -t4 -c100 -d10s for c100; Laravel uncached disables API file cache. Local deterministic adapter; not production CDN throughput.",
-  "footprint_note": "Static public_bytes is the HTML/assets tree used by nginx in this campaign (without search indexes and _redirects); full published output with search indexes is larger by the search index size."
+  "agent_static:artwork": {
+   "name": "agent_static:artwork",
+   "url": "http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 53834.31,
+   "transfer_per_sec": "1.16GB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.89,
+   "latency_p99_ms": 2.54,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 220.4,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   422.22us  496.14us  12.22ms   90.50%\n    Req/Sec    27.07k     5.00k   38.24k    69.50%\n  Latency Distribution\n     50%  256.00us\n     75%  493.00us\n     90%    0.89ms\n     99%    2.54ms\n  538398 requests in 10.00s, 11.56GB read\nRequests/sec:  53834.31\nTransfer/sec:      1.16GB\n",
+   "rc": 0
+  },
+  "agent_static:artist": {
+   "name": "agent_static:artist",
+   "url": "http://127.0.0.1:8081/artists/40482/paul-cezanne",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 59152.49,
+   "transfer_per_sec": "428.39MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.9,
+   "latency_p99_ms": 2.7,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 246.4,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   423.15us  529.32us  10.11ms   90.63%\n    Req/Sec    29.74k     3.98k   40.08k    74.00%\n  Latency Distribution\n     50%  245.00us\n     75%  469.00us\n     90%    0.90ms\n     99%    2.70ms\n  592124 requests in 10.01s, 4.19GB read\nRequests/sec:  59152.49\nTransfer/sec:    428.39MB\n",
+   "rc": 0
+  },
+  "agent_static:gallery": {
+   "name": "agent_static:gallery",
+   "url": "http://127.0.0.1:8081/galleries/2/east-garden-at-columbus-drive",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 61092.19,
+   "transfer_per_sec": "151.01MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": null,
+   "latency_p99_ms": 2.56,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 252.3,
+    "php-fpm": 0.0,
+    "api_adapter": 0.1,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   399.22us  479.72us   7.73ms   90.87%\n    Req/Sec    30.71k     3.58k   39.51k    70.00%\n  Latency Distribution\n     50%  250.00us\n     75%  440.00us\n     90%  821.00us\n     99%    2.56ms\n  611126 requests in 10.00s, 1.48GB read\nRequests/sec:  61092.19\nTransfer/sec:    151.01MB\n",
+   "rc": 0
+  },
+  "agent_static:exhibition": {
+   "name": "agent_static:exhibition",
+   "url": "http://127.0.0.1:8081/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 58646.18,
+   "transfer_per_sec": "130.43MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.9,
+   "latency_p99_ms": 2.58,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 245.2,
+    "php-fpm": 0.0,
+    "api_adapter": 0.1,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   412.21us  492.25us   6.00ms   90.08%\n    Req/Sec    29.49k     3.18k   39.58k    70.00%\n  Latency Distribution\n     50%  246.00us\n     75%  477.00us\n     90%    0.90ms\n     99%    2.58ms\n  586792 requests in 10.01s, 1.27GB read\nRequests/sec:  58646.18\nTransfer/sec:    130.43MB\n",
+   "rc": 0
+  },
+  "agent_static:home": {
+   "name": "agent_static:home",
+   "url": "http://127.0.0.1:8081/",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 49339.23,
+   "transfer_per_sec": "549.21MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 1.06,
+   "latency_p99_ms": 2.74,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 247.3,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   478.31us  546.21us   9.73ms   89.44%\n    Req/Sec    24.79k     2.47k   31.35k    69.00%\n  Latency Distribution\n     50%  294.00us\n     75%  569.00us\n     90%    1.06ms\n     99%    2.74ms\n  493549 requests in 10.00s, 5.37GB read\nRequests/sec:  49339.23\nTransfer/sec:    549.21MB\n",
+   "rc": 0
+  },
+  "agent_static:collection": {
+   "name": "agent_static:collection",
+   "url": "http://127.0.0.1:8081/collection",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 52943.82,
+   "transfer_per_sec": "867.89MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": 0.9,
+   "latency_p99_ms": 2.56,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 221.2,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.1
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/collection\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   423.89us  482.04us   7.93ms   90.09%\n    Req/Sec    26.73k     4.96k   45.73k    69.15%\n  Latency Distribution\n     50%  253.00us\n     75%  501.00us\n     90%    0.90ms\n     99%    2.56ms\n  534738 requests in 10.10s, 8.56GB read\nRequests/sec:  52943.82\nTransfer/sec:    867.89MB\n",
+   "rc": 0
+  },
+  "laravel:artwork": {
+   "name": "laravel:artwork",
+   "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 15.47,
+   "transfer_per_sec": "4.77MB",
+   "latency_avg_ms": 1220.0,
+   "latency_p50_ms": 1220.0,
+   "latency_p90_ms": 1470.0,
+   "latency_p99_ms": 1700.0,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 1.9,
+    "php-fpm": 295.0,
+    "api_adapter": 0.0,
+    "postgres": 1.9
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.22s   225.94ms   1.80s    76.77%\n    Req/Sec     9.21      5.33    30.00     73.50%\n  Latency Distribution\n     50%    1.22s \n     75%    1.34s \n     90%    1.47s \n     99%    1.70s \n  155 requests in 10.02s, 47.86MB read\nRequests/sec:     15.47\nTransfer/sec:      4.77MB\n",
+   "rc": 0
+  },
+  "laravel:artist": {
+   "name": "laravel:artist",
+   "url": "http://127.0.0.1:8082/artists/40482/paul-cezanne",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 29.12,
+   "transfer_per_sec": "5.63MB",
+   "latency_avg_ms": 666.81,
+   "latency_p50_ms": 624.78,
+   "latency_p90_ms": 728.61,
+   "latency_p99_ms": 1550.0,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 2.7,
+    "php-fpm": 322.0,
+    "api_adapter": 0.0,
+    "postgres": 1.9
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   666.81ms  183.62ms   1.58s    92.62%\n    Req/Sec    16.79      8.16    50.00     80.62%\n  Latency Distribution\n     50%  624.78ms\n     75%  664.44ms\n     90%  728.61ms\n     99%    1.55s \n  292 requests in 10.03s, 56.41MB read\nRequests/sec:     29.12\nTransfer/sec:      5.63MB\n",
+   "rc": 0
+  },
+  "laravel:gallery": {
+   "name": "laravel:gallery",
+   "url": "http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 37.93,
+   "transfer_per_sec": "6.41MB",
+   "latency_avg_ms": 514.73,
+   "latency_p50_ms": 496.57,
+   "latency_p90_ms": 564.33,
+   "latency_p99_ms": 986.45,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 2.7,
+    "php-fpm": 325.3,
+    "api_adapter": 0.0,
+    "postgres": 2.6
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   514.73ms   84.03ms   1.06s    94.23%\n    Req/Sec    21.22     10.78    50.00     62.57%\n  Latency Distribution\n     50%  496.57ms\n     75%  523.95ms\n     90%  564.33ms\n     99%  986.45ms\n  380 requests in 10.02s, 64.21MB read\nRequests/sec:     37.93\nTransfer/sec:      6.41MB\n",
+   "rc": 0
+  },
+  "laravel:exhibition": {
+   "name": "laravel:exhibition",
+   "url": "http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 31.06,
+   "transfer_per_sec": "5.24MB",
+   "latency_avg_ms": 626.97,
+   "latency_p50_ms": 614.22,
+   "latency_p90_ms": 698.0,
+   "latency_p99_ms": 937.63,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 2.3,
+    "php-fpm": 306.1,
+    "api_adapter": 0.0,
+    "postgres": 2.6
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   626.97ms   75.84ms   1.04s    83.28%\n    Req/Sec    19.25     11.37    50.00     75.18%\n  Latency Distribution\n     50%  614.22ms\n     75%  659.22ms\n     90%  698.00ms\n     99%  937.63ms\n  311 requests in 10.01s, 52.44MB read\nRequests/sec:     31.06\nTransfer/sec:      5.24MB\n",
+   "rc": 0
+  },
+  "faithful_static:artwork-c100": {
+   "name": "faithful_static:artwork-c100",
+   "url": "http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 4,
+   "connections": 100,
+   "duration_s": 10,
+   "requests_per_sec": 52975.38,
+   "transfer_per_sec": "2.01GB",
+   "latency_avg_ms": 1.89,
+   "latency_p50_ms": 1.54,
+   "latency_p90_ms": 3.79,
+   "latency_p99_ms": 7.61,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 208.8,
+    "php-fpm": -524.0,
+    "api_adapter": 0.0,
+    "postgres": 0.0
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8080/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.89ms    1.58ms  18.07ms   78.38%\n    Req/Sec    13.32k     3.47k   26.80k    81.75%\n  Latency Distribution\n     50%    1.54ms\n     75%    2.61ms\n     90%    3.79ms\n     99%    7.61ms\n  531823 requests in 10.04s, 20.13GB read\nRequests/sec:  52975.38\nTransfer/sec:      2.01GB\n",
+   "rc": 0
+  },
+  "agent_static:artwork-c100": {
+   "name": "agent_static:artwork-c100",
+   "url": "http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 4,
+   "connections": 100,
+   "duration_s": 10,
+   "requests_per_sec": 46113.46,
+   "transfer_per_sec": "0.99GB",
+   "latency_avg_ms": 3.08,
+   "latency_p50_ms": 1.79,
+   "latency_p90_ms": 6.02,
+   "latency_p99_ms": 24.57,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 241.8,
+    "php-fpm": 0.0,
+    "api_adapter": 0.0,
+    "postgres": 0.1
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8081/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     3.08ms    4.47ms  59.98ms   92.01%\n    Req/Sec    11.69k     3.79k   22.62k    70.53%\n  Latency Distribution\n     50%    1.79ms\n     75%    3.07ms\n     90%    6.02ms\n     99%   24.57ms\n  464442 requests in 10.07s, 9.97GB read\nRequests/sec:  46113.46\nTransfer/sec:      0.99GB\n",
+   "rc": 0
+  },
+  "laravel:artwork-c100": {
+   "name": "laravel:artwork-c100",
+   "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 4,
+   "connections": 100,
+   "duration_s": 10,
+   "requests_per_sec": 17.75,
+   "transfer_per_sec": "5.48MB",
+   "latency_avg_ms": 1140.0,
+   "latency_p50_ms": 1260.0,
+   "latency_p90_ms": 1880.0,
+   "latency_p99_ms": 2000.0,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 2.0,
+    "php-fpm": 295.6,
+    "api_adapter": 0.0,
+    "postgres": 2.2
+   },
+   "raw_tail": "ttp://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  4 threads and 100 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.14s   547.44ms   2.00s    60.00%\n    Req/Sec    11.88      7.24    40.00     58.26%\n  Latency Distribution\n     50%    1.26s \n     75%    1.59s \n     90%    1.88s \n     99%    2.00s \n  178 requests in 10.03s, 54.96MB read\n  Socket errors: connect 0, read 0, write 0, timeout 148\nRequests/sec:     17.75\nTransfer/sec:      5.48MB\n",
+   "rc": 0,
+   "socket_timeouts": 148,
+   "wrk_requests_sample": 178
+  },
+  "laravel_uncached:artwork": {
+   "name": "laravel_uncached:artwork",
+   "url": "http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 2.7,
+   "transfer_per_sec": "852.26KB",
+   "latency_avg_ms": 1270.0,
+   "latency_p50_ms": 1140.0,
+   "latency_p90_ms": 1510.0,
+   "latency_p99_ms": 1510.0,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 0.2,
+    "php-fpm": 53.6,
+    "api_adapter": 76.8,
+    "postgres": 1.4
+   },
+   "raw_tail": " @ http://127.0.0.1:8082/artworks/27992/a-sunday-on-la-grande-jatte-1884\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     1.27s   214.02ms   1.51s    66.67%\n    Req/Sec     3.80      4.40    10.00     70.00%\n  Latency Distribution\n     50%    1.14s \n     75%    1.51s \n     90%    1.51s \n     99%    1.51s \n  27 requests in 10.02s, 8.34MB read\n  Socket errors: connect 0, read 0, write 0, timeout 24\nRequests/sec:      2.70\nTransfer/sec:    852.26KB\n",
+   "rc": 0,
+   "socket_timeouts": 24,
+   "wrk_requests_sample": 27
+  },
+  "laravel_uncached:artist": {
+   "name": "laravel_uncached:artist",
+   "url": "http://127.0.0.1:8082/artists/40482/paul-cezanne",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 1.9,
+   "transfer_per_sec": "375.09KB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": null,
+   "latency_p99_ms": null,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 0.1,
+    "php-fpm": 56.9,
+    "api_adapter": 86.4,
+    "postgres": -0.5
+   },
+   "raw_tail": "Running 10s test @ http://127.0.0.1:8082/artists/40482/paul-cezanne\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.00us    0.00us   0.00us    -nan%\n    Req/Sec     5.13      4.93    19.00     73.33%\n  Latency Distribution\n     50%    0.00us\n     75%    0.00us\n     90%    0.00us\n     99%    0.00us\n  19 requests in 10.02s, 3.67MB read\n  Socket errors: connect 0, read 0, write 0, timeout 19\nRequests/sec:      1.90\nTransfer/sec:    375.09KB\n",
+   "rc": 0,
+   "socket_timeouts": 19,
+   "wrk_requests_sample": 19
+  },
+  "laravel_uncached:gallery": {
+   "name": "laravel_uncached:gallery",
+   "url": "http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 5.26,
+   "transfer_per_sec": "0.89MB",
+   "latency_avg_ms": null,
+   "latency_p50_ms": null,
+   "latency_p90_ms": null,
+   "latency_p99_ms": null,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 0.7,
+    "php-fpm": 84.5,
+    "api_adapter": 98.4,
+    "postgres": 1.1
+   },
+   "raw_tail": "s test @ http://127.0.0.1:8082/galleries/2/east-garden-at-columbus-drive\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency     0.00us    0.00us   0.00us    -nan%\n    Req/Sec     7.70      7.12    30.00     74.42%\n  Latency Distribution\n     50%    0.00us\n     75%    0.00us\n     90%    0.00us\n     99%    0.00us\n  53 requests in 10.07s, 8.96MB read\n  Socket errors: connect 0, read 0, write 0, timeout 53\nRequests/sec:      5.26\nTransfer/sec:      0.89MB\n",
+   "rc": 0,
+   "socket_timeouts": 53,
+   "wrk_requests_sample": 53
+  },
+  "laravel_uncached:exhibition": {
+   "name": "laravel_uncached:exhibition",
+   "url": "http://127.0.0.1:8082/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan",
+   "threads": 2,
+   "connections": 20,
+   "duration_s": 10,
+   "requests_per_sec": 24.75,
+   "transfer_per_sec": "4.17MB",
+   "latency_avg_ms": 712.7,
+   "latency_p50_ms": 663.65,
+   "latency_p90_ms": 765.78,
+   "latency_p99_ms": 1880.0,
+   "latency_max_ms": null,
+   "cpu_percent_by_group": {
+    "nginx": 2.0,
+    "php-fpm": 263.6,
+    "api_adapter": 19.7,
+    "postgres": 2.3
+   },
+   "raw_tail": "2/exhibitions/10025/radical-clay-contemporary-women-artists-from-japan\n  2 threads and 20 connections\n  Thread Stats   Avg      Stdev     Max   +/- Stdev\n    Latency   712.70ms  215.42ms   1.96s    95.04%\n    Req/Sec    18.15     11.61    50.00     55.36%\n  Latency Distribution\n     50%  663.65ms\n     75%  712.91ms\n     90%  765.78ms\n     99%    1.88s \n  248 requests in 10.02s, 41.81MB read\n  Socket errors: connect 0, read 0, write 0, timeout 12\nRequests/sec:     24.75\nTransfer/sec:      4.17MB\n",
+   "rc": 0,
+   "socket_timeouts": 12,
+   "wrk_requests_sample": 248
+  }
+ },
+ "process_rss_peak_mb": {
+  "nginx": 32.2,
+  "php-fpm": 390.7,
+  "api_adapter": 529.4,
+  "postgres": 248.1
+ },
+ "process_rss_idle_mb": {
+  "nginx": 32.2,
+  "php-fpm": 390.7,
+  "api_adapter": 529.4,
+  "postgres": 98.3
+ },
+ "footprint": {
+  "faithful_static": {
+   "total_bytes": 4010565837,
+   "public_bytes": 2975619368,
+   "assets_bytes": 2110825,
+   "runtime_requirements": [
+    "nginx static only (no PHP, no database, no Node)"
+   ]
+  },
+  "agent_static": {
+   "total_bytes": 1498059459,
+   "public_bytes": 665309266,
+   "assets_bytes": 23645,
+   "runtime_requirements": [
+    "nginx static only (no PHP, no database, no Node)"
+   ]
+  },
+  "baseline_laravel": {
+   "total_bytes": 405247344,
+   "vendor_bytes": 385999710,
+   "public_bytes": 12685547,
+   "db_size_bytes": 26498751,
+   "runtime_requirements": [
+    "nginx",
+    "php-fpm 8.5 + extensions (pgsql, xml, gmp, mbstring, curl, zip, intl, bcmath)",
+    "PostgreSQL",
+    "local dataset adapter (or production API)",
+    "API file cache"
+   ]
+  }
+ },
+ "deployment": {
+  "nift_binary_bytes": 11164304,
+  "python_version": "Python 3.14.4",
+  "php_version": "PHP 8.5.4 (cli) (built: Dec  6 2026 23:31:12) (NTS)",
+  "nginx_version": "nginx version: nginx/1.28.3 (Ubuntu)",
+  "static_servers": 2,
+  "laravel_processes": "nginx + php-fpm pool + PostgreSQL + API adapter"
+ },
+ "process_rss_sampling_note": "Peak sampled process-group RSS across the load campaign (0.25 s sampling; worker pools stay warm). Groups are separate process groups, not a single summed process tree.",
+ "wrk_note": "wrk -t2 -c20 -d10s for per-page runs; -t4 -c100 -d10s for c100; Laravel uncached disables API file cache. Local deterministic adapter; not production CDN throughput.",
+ "footprint_note": "Static public_bytes is the HTML/assets tree used by nginx in this campaign (without search indexes and _redirects); full published output with search indexes is larger by the search index size."
 }

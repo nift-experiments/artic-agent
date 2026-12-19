@@ -1,595 +1,1304 @@
 {
-  "machine": {
-    "cpu": "AMD EPYC 7713 64-Core Processor",
-    "vcpus": 4,
-    "kernel": "7.0.0-48-generic",
-    "os": "Ubuntu 26.04.1 LTS",
-    "mem_kb": 8126436,
-    "nift_sha256": "8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd",
-    "nift_version": "Nift v4.15.0",
-    "type": "Linode g6-standard-4 4 vCPU / 8 GiB",
-    "region": "us-east"
+ "machine": {
+  "cpu": "AMD EPYC 7642 48-Core Processor",
+  "vcpus": 4,
+  "kernel": "7.0.0-48-generic",
+  "os": "Ubuntu 26.04.1 LTS",
+  "mem_kb": 8126436,
+  "nift_sha256": "12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b",
+  "nift_version": "Nift v4.16.0",
+  "type": "Linode g6-standard-4 4 vCPU / 8 GiB",
+  "region": "us-east"
+ },
+ "timestamp": "2026-12-19T03:53:04Z",
+ "notes": {
+  "pipeline_samples": "Post-release v4.16.0 rebenchmark: one complete cold pipeline run per migration on the same host; Nift-core stages are listed separately.",
+  "stage_samples": "prepare n=1, Nift full build n=1, search index n=1 per implementation. Published v4.15.0 reference full build n=1 on the same prepared content with output/metadata equality checks.",
+  "scaling": "Historical v4.15.0 prepared-subset scaling retained separately; not re-collected for the v4.16.0 post-release refresh.",
+  "incremental": "Full 166,512-route runs with published v4.16.0: warm no-op n=3, status n=2, individual updates n=1 each, fully dirty incremental + oracle n=1 with byte-equal output/metadata."
+ },
+ "pipeline_label_note": "Post-release v4.16.0 rebenchmark using the published Linux executable and unchanged migration sources.",
+ "full_size_incremental_probe": {
+  "artic": {
+   "seconds": 4.143,
+   "timeout": false
   },
-  "timestamp": "2026-12-17T16:29:06Z",
-  "implementations": {
-    "artic": {
-      "full_pipeline_runs": [
-        {
-          "run": 1,
-          "seconds": 287.713,
-          "peak_rss_mb": 1412.6
-        },
-        {
-          "run": 2,
-          "seconds": 269.634,
-          "peak_rss_mb": 1412.4
-        },
-        {
-          "run": 3,
-          "seconds": 279.049,
-          "peak_rss_mb": 1412.2
-        },
-        {
-          "run": 4,
-          "seconds": 282.349,
-          "peak_rss_mb": 1413.0
-        },
-        {
-          "run": 5,
-          "seconds": 269.563,
-          "peak_rss_mb": 1413.0
-        }
-      ],
-      "detailed_pipeline_reference": {
-        "seconds": 318.446,
-        "peak_rss_mb": 1411.4,
-        "report": {
-          "pipeline": "faithful artic",
-          "nift_bin": "/usr/local/bin/nift",
-          "prepare": {
-            "seconds": 152.909,
-            "routes": 166512,
-            "changed_files": 166513
-          },
-          "assets_publish": {
-            "seconds": 0.0,
-            "files": 7,
-            "note": "committed static assets already in public/assets"
-          },
-          "nift_build": {
-            "seconds": 128.14,
-            "stdout_tail": [
-              "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
-              "\ud83d\udce6 166512 files rebuilt successfully",
-              "time taken: 127.794191 seconds"
-            ]
-          },
-          "redirects": {
-            "redirects": 165536,
-            "rewrites": 465,
-            "seconds": 0.531
-          },
-          "search_index": {
-            "seconds": 7.748,
-            "records": 166251,
-            "bytes": 129748162
-          },
-          "total_seconds": 289.35,
-          "canonical_routes": 166512,
-          "html_pages": 166512,
-          "output_bytes": 3117140809
-        }
+  "artic-agent": {
+   "seconds": 3.533,
+   "timeout": false
+  }
+ },
+ "release_rebenchmark": {
+  "candidate_binary_sha256": "12f96ac56cad7817286b8ae3b64db3cb793ddc37d516391aed3a4dbc4299896b",
+  "reference_v415_binary_sha256": "8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd",
+  "host": {
+   "kernel": "7.0.0-48-generic",
+   "cpus": 4,
+   "cpu": "AMD EPYC 7642 48-Core Processor",
+   "loadavg": [
+    0.703125,
+    0.93017578125,
+    0.7001953125
+   ]
+  },
+  "results": {
+   "artic": {
+    "repo": "artic",
+    "prepare": {
+     "seconds": 257.563889,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 127.14,
+     "system_seconds": 114.73,
+     "peak_rss_kib": 1441900,
+     "stdout_tail": "it\": \"0d43699196b1bfc6cc2eec1899aae8a977013a38\",\n  \"upstream_version\": \"6.63\",\n  \"dataset_repository\": \"https://github.com/art-institute-of-chicago/api-data\",\n  \"dataset_commit\": \"f013453f9e26990f9774e4e29b18329ee6a19266\",\n  \"dataset_version\": \"056b459a3ed13e15563b74b359d5d8f3a52fc266\",\n  \"dataset_archive_sha256\": \"dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169\",\n  \"reference_date\": \"2026-12-13\",\n  \"source_record_counts\": {\n    \"artworks\": 140127,\n    \"agents\": 17017,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"galleries\": 179,\n    \"articles\": 590,\n    \"highlights\": 52,\n    \"press_releases\": 400,\n    \"printed_publications\": 219,\n    \"digital_publications\": 23,\n    \"digital_publication_articles\": 42,\n    \"educator_resources\": 68,\n    \"generic_pages\": 217\n  },\n  \"eligible_records\": {\n    \"artworks_all_dataset_records\": 140127,\n    \"artworks_non_deaccessioned\": 133418,\n    \"artworks_deaccessioned\": 6709,\n    \"artists\": 15317,\n    \"galleries\": 179,\n    \"departments\": 15,\n    \"exhibitions\": 6267\n  },\n  \"route_counts\": {\n    \"article\": 590,\n    \"articles\": 1,\n    \"artists\": 15317,\n    \"artworks\": 140127,\n    \"collection\": 1,\n    \"departments\": 15,\n    \"digital_publication_articles\": 30,\n    \"digital_publication_content\": 23,\n    \"digital_publications\": 24,\n    \"educator_resource\": 68,\n    \"educator_resources\": 1,\n    \"events\": 2942,\n    \"exhibitions\": 6270,\n    \"galleries\": 179,\n    \"generic_page\": 217,\n    \"highlight\": 52,\n    \"highlights\": 1,\n    \"home\": 1,\n    \"legal\": 1,\n    \"press\": 2,\n    \"press_release\": 400,\n    \"printed_publication\": 219,\n    \"printed_publications\": 1,\n    \"search\": 11,\n    \"unavailable\": 19\n  },\n  \"canonical_routes\": 166512,\n  \"redirects\": 165536,\n  \"path_length_rewrites\": 465,\n  \"collisions\": [],\n  \"generated_html_pages\": 166512,\n  \"note\": \"Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded.\"\n}\n",
+     "stderr_tail": "",
+     "route_summary": {
+      "upstream_repository": "https://github.com/art-institute-of-chicago/artic.edu",
+      "upstream_commit": "0d43699196b1bfc6cc2eec1899aae8a977013a38",
+      "upstream_version": "6.63",
+      "dataset_repository": "https://github.com/art-institute-of-chicago/api-data",
+      "dataset_commit": "f013453f9e26990f9774e4e29b18329ee6a19266",
+      "dataset_version": "056b459a3ed13e15563b74b359d5d8f3a52fc266",
+      "dataset_archive_sha256": "dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169",
+      "reference_date": "2026-12-13",
+      "source_record_counts": {
+       "artworks": 140127,
+       "agents": 17017,
+       "exhibitions": 6267,
+       "events": 2941,
+       "galleries": 179,
+       "articles": 590,
+       "highlights": 52,
+       "press_releases": 400,
+       "printed_publications": 219,
+       "digital_publications": 23,
+       "digital_publication_articles": 42,
+       "educator_resources": 68,
+       "generic_pages": 217
       },
-      "prepare_runs": [
-        {
-          "run": 1,
-          "seconds": 173.862,
-          "peak_rss_mb": 1415.0,
-          "rc": 0
-        },
-        {
-          "run": 2,
-          "seconds": 128.903,
-          "peak_rss_mb": 1415.6,
-          "rc": 0
-        }
-      ],
-      "nift_full_runs": [
-        {
-          "run": 1,
-          "seconds": 112.484,
-          "peak_rss_mb": 353.2,
-          "rc": 0
-        },
-        {
-          "run": 2,
-          "seconds": 102.486,
-          "peak_rss_mb": 354.9,
-          "rc": 0
-        },
-        {
-          "run": 3,
-          "seconds": 100.892,
-          "peak_rss_mb": 354.7,
-          "rc": 0
-        }
-      ],
-      "search_index_runs": [
-        {
-          "run": 1,
-          "seconds": 7.066,
-          "peak_rss_mb": 1066.9,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 129748162
-        },
-        {
-          "run": 2,
-          "seconds": 4.998,
-          "peak_rss_mb": 1066.8,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 129748162
-        },
-        {
-          "run": 3,
-          "seconds": 4.838,
-          "peak_rss_mb": 1066.9,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 129748162
-        }
-      ],
-      "scaling": [
-        {
-          "artwork_limit": 1000,
-          "routes": 27385,
-          "html_files": 27385,
-          "nift_build_all": {
-            "seconds": 14.926,
-            "peak_rss_mb": 69.6,
-            "rc": 0
-          },
-          "output_bytes": 389790058
-        },
-        {
-          "artwork_limit": 10000,
-          "routes": 36385,
-          "html_files": 36385,
-          "nift_build_all": {
-            "seconds": 19.559,
-            "peak_rss_mb": 85.1,
-            "rc": 0
-          },
-          "output_bytes": 559417451
-        },
-        {
-          "artwork_limit": 50000,
-          "routes": 76385,
-          "html_files": 76385,
-          "nift_build_all": {
-            "seconds": 46.056,
-            "peak_rss_mb": 160.2,
-            "rc": 0
-          },
-          "output_bytes": 1303165962
-        },
-        {
-          "artwork_limit": 100000,
-          "routes": 126385,
-          "html_files": 126385,
-          "nift_build_all": {
-            "seconds": 76.911,
-            "peak_rss_mb": 257.5,
-            "rc": 0
-          },
-          "output_bytes": 2232098994
-        },
-        {
-          "artwork_limit": "full",
-          "routes": 166512,
-          "html_files": 166512,
-          "nift_build_all": {
-            "seconds": 110.763,
-            "peak_rss_mb": 351.8,
-            "rc": 0
-          },
-          "output_bytes": 2975619368
-        }
-      ],
-      "incremental_10k": {
-        "subset_routes": 36385,
-        "baseline_build": {
-          "seconds": 21.828,
-          "peak_rss_mb": 83.9
-        },
-        "noop": [
-          {
-            "run": 1,
-            "seconds": 36.619,
-            "peak_rss_mb": 63.9,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 37.071,
-            "peak_rss_mb": 63.8,
-            "rc": 0
-          }
-        ],
-        "single_update": [
-          {
-            "run": 1,
-            "seconds": 36.509,
-            "peak_rss_mb": 64.9,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 36.116,
-            "peak_rss_mb": 64.9,
-            "rc": 0
-          }
-        ],
-        "batch10_update": [
-          {
-            "run": 1,
-            "seconds": 35.823,
-            "peak_rss_mb": 65.1,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 36.655,
-            "peak_rss_mb": 65.3,
-            "rc": 0
-          }
-        ],
-        "shared_template": [
-          {
-            "run": 1,
-            "seconds": 54.634,
-            "peak_rss_mb": 89.3,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 35.616,
-            "peak_rss_mb": 63.7,
-            "rc": 0
-          }
-        ]
-      }
+      "eligible_records": {
+       "artworks_all_dataset_records": 140127,
+       "artworks_non_deaccessioned": 133418,
+       "artworks_deaccessioned": 6709,
+       "artists": 15317,
+       "galleries": 179,
+       "departments": 15,
+       "exhibitions": 6267
+      },
+      "route_counts": {
+       "article": 590,
+       "articles": 1,
+       "artists": 15317,
+       "artworks": 140127,
+       "collection": 1,
+       "departments": 15,
+       "digital_publication_articles": 30,
+       "digital_publication_content": 23,
+       "digital_publications": 24,
+       "educator_resource": 68,
+       "educator_resources": 1,
+       "events": 2942,
+       "exhibitions": 6270,
+       "galleries": 179,
+       "generic_page": 217,
+       "highlight": 52,
+       "highlights": 1,
+       "home": 1,
+       "legal": 1,
+       "press": 2,
+       "press_release": 400,
+       "printed_publication": 219,
+       "printed_publications": 1,
+       "search": 11,
+       "unavailable": 19
+      },
+      "canonical_routes": 166512,
+      "redirects": 165536,
+      "path_length_rewrites": 465,
+      "collisions": [],
+      "generated_html_pages": 166512,
+      "note": "Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded."
+     }
     },
-    "artic-agent": {
-      "full_pipeline_runs": [
-        {
-          "run": 1,
-          "wall_s": 256.61,
-          "seconds": 256.896,
-          "peak_rss_mb": 1404.0,
-          "rc": 0,
-          "report": {
-            "pipeline": "faithful artic",
-            "nift_bin": "/usr/local/bin/nift",
-            "prepare": {
-              "seconds": 140.784,
-              "routes": 166512,
-              "changed_files": 166513
-            },
-            "assets_publish": {
-              "seconds": 0.0,
-              "files": 3,
-              "note": "committed static assets already in public/assets"
-            },
-            "nift_build": {
-              "seconds": 88.759,
-              "stdout_tail": [
-                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
-                "\ud83d\udce6 166512 files rebuilt successfully",
-                "time taken: 88.548606 seconds"
-              ]
-            },
-            "redirects": {
-              "redirects": 165536,
-              "rewrites": 465,
-              "seconds": 0.499
-            },
-            "search_index": {
-              "seconds": 3.787,
-              "records": 166251,
-              "bytes": 54503238
-            },
-            "total_seconds": 233.851,
-            "canonical_routes": 166512,
-            "html_pages": 166512,
-            "output_bytes": 731585783
-          }
-        },
-        {
-          "run": 2,
-          "wall_s": 235.9,
-          "seconds": 235.941,
-          "peak_rss_mb": 1409.5,
-          "rc": 0,
-          "report": {
-            "pipeline": "faithful artic",
-            "nift_bin": "/usr/local/bin/nift",
-            "prepare": {
-              "seconds": 123.717,
-              "routes": 166512,
-              "changed_files": 166513
-            },
-            "assets_publish": {
-              "seconds": 0.0,
-              "files": 3,
-              "note": "committed static assets already in public/assets"
-            },
-            "nift_build": {
-              "seconds": 87.957,
-              "stdout_tail": [
-                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
-                "\ud83d\udce6 166512 files rebuilt successfully",
-                "time taken: 87.743506 seconds"
-              ]
-            },
-            "redirects": {
-              "redirects": 165536,
-              "rewrites": 465,
-              "seconds": 0.479
-            },
-            "search_index": {
-              "seconds": 3.897,
-              "records": 166251,
-              "bytes": 54503238
-            },
-            "total_seconds": 216.075,
-            "canonical_routes": 166512,
-            "html_pages": 166512,
-            "output_bytes": 731585783
-          }
-        },
-        {
-          "run": 3,
-          "wall_s": 227.26,
-          "seconds": 227.295,
-          "peak_rss_mb": 1409.4,
-          "rc": 0,
-          "report": {
-            "pipeline": "faithful artic",
-            "nift_bin": "/usr/local/bin/nift",
-            "prepare": {
-              "seconds": 121.721,
-              "routes": 166512,
-              "changed_files": 166513
-            },
-            "assets_publish": {
-              "seconds": 0.0,
-              "files": 3,
-              "note": "committed static assets already in public/assets"
-            },
-            "nift_build": {
-              "seconds": 82.779,
-              "stdout_tail": [
-                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
-                "\ud83d\udce6 166512 files rebuilt successfully",
-                "time taken: 82.608948 seconds"
-              ]
-            },
-            "redirects": {
-              "redirects": 165536,
-              "rewrites": 465,
-              "seconds": 0.439
-            },
-            "search_index": {
-              "seconds": 3.676,
-              "records": 166251,
-              "bytes": 54503238
-            },
-            "total_seconds": 208.635,
-            "canonical_routes": 166512,
-            "html_pages": 166512,
-            "output_bytes": 731585783
-          }
-        }
-      ],
-      "prepare_runs": [
-        {
-          "run": 1,
-          "seconds": 133.046,
-          "peak_rss_mb": 1412.3,
-          "rc": 0
-        },
-        {
-          "run": 2,
-          "seconds": 132.034,
-          "peak_rss_mb": 1413.4,
-          "rc": 0
-        }
-      ],
-      "nift_full_runs": [
-        {
-          "run": 1,
-          "seconds": 86.016,
-          "peak_rss_mb": 353.9,
-          "rc": 0
-        },
-        {
-          "run": 2,
-          "seconds": 76.776,
-          "peak_rss_mb": 356.3,
-          "rc": 0
-        },
-        {
-          "run": 3,
-          "seconds": 74.706,
-          "peak_rss_mb": 354.8,
-          "rc": 0
-        }
-      ],
-      "search_index_runs": [
-        {
-          "run": 1,
-          "seconds": 4.755,
-          "peak_rss_mb": 474.4,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 54503238
-        },
-        {
-          "run": 2,
-          "seconds": 4.168,
-          "peak_rss_mb": 475.0,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 54503238
-        },
-        {
-          "run": 3,
-          "seconds": 3.455,
-          "peak_rss_mb": 474.9,
-          "rc": 0,
-          "records": 166251,
-          "bytes": 54503238
-        }
-      ],
-      "scaling": [
-        {
-          "artwork_limit": 1000,
-          "routes": 27385,
-          "html_files": 27385,
-          "nift_build_all": {
-            "seconds": 12.722,
-            "peak_rss_mb": 69.2,
-            "rc": 0
-          },
-          "output_bytes": 84764437
-        },
-        {
-          "artwork_limit": 10000,
-          "routes": 36385,
-          "html_files": 36385,
-          "nift_build_all": {
-            "seconds": 13.862,
-            "peak_rss_mb": 83.6,
-            "rc": 0
-          },
-          "output_bytes": 123322646
-        },
-        {
-          "artwork_limit": 50000,
-          "routes": 76385,
-          "html_files": 76385,
-          "nift_build_all": {
-            "seconds": 33.91,
-            "peak_rss_mb": 161.3,
-            "rc": 0
-          },
-          "output_bytes": 288805199
-        },
-        {
-          "artwork_limit": 100000,
-          "routes": 126385,
-          "html_files": 126385,
-          "nift_build_all": {
-            "seconds": 59.693,
-            "peak_rss_mb": 255.4,
-            "rc": 0
-          },
-          "output_bytes": 497830131
-        },
-        {
-          "artwork_limit": "full",
-          "routes": 166512,
-          "html_files": 166512,
-          "nift_build_all": {
-            "seconds": 86.855,
-            "peak_rss_mb": 350.3,
-            "rc": 0
-          },
-          "output_bytes": 665309266
-        }
-      ],
-      "incremental_10k": {
-        "subset_routes": 36385,
-        "baseline_build": {
-          "seconds": 15.504,
-          "peak_rss_mb": 81.7
-        },
-        "noop": [
-          {
-            "run": 1,
-            "seconds": 40.064,
-            "peak_rss_mb": 63.8,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 38.4,
-            "peak_rss_mb": 64.0,
-            "rc": 0
-          }
-        ],
-        "single_update": [
-          {
-            "run": 1,
-            "seconds": 35.943,
-            "peak_rss_mb": 65.1,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 38.775,
-            "peak_rss_mb": 65.3,
-            "rc": 0
-          }
-        ],
-        "batch10_update": [
-          {
-            "run": 1,
-            "seconds": 38.952,
-            "peak_rss_mb": 65.1,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 37.153,
-            "peak_rss_mb": 65.2,
-            "rc": 0
-          }
-        ],
-        "shared_template": [
-          {
-            "run": 1,
-            "seconds": 51.544,
-            "peak_rss_mb": 85.6,
-            "rc": 0
-          },
-          {
-            "run": 2,
-            "seconds": 35.966,
-            "peak_rss_mb": 63.9,
-            "rc": 0
-          }
-        ]
-      }
-    }
-  },
-  "notes": {
-    "pipeline_samples": "faithful n=5 from interrupted core script log; agent n=3 serialized cold pipeline runs",
-    "stage_samples": "prepare n=2, Nift full n=3, search index n=3 per implementation",
-    "scaling": "Nift page-generation scaling over full prepared corpus with tracked subsets (preprocessing measured separately); total routes = non-artwork + N artwork pages",
-    "incremental": "measured on 10k-artwork subset where Nift incremental metadata scan completes; full-size incremental peak scan measured separately with timeout and reported honestly"
-  },
-  "full_size_incremental_probe": {
-    "artic": {
-      "seconds": 300,
-      "timeout": true
+    "candidate_full": {
+     "seconds": 119.133295,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 318.38,
+     "system_seconds": 90.55,
+     "peak_rss_kib": 356676,
+     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 118.819539 seconds\n",
+     "stderr_tail": "",
+     "output_manifest": {
+      "files": 166512,
+      "bytes": 2973573596,
+      "sha256": "52fea04d6166c3997a6faa468be7d2477fe5c3046c31e6eb0794d881bc47af0b"
+     },
+     "metadata_manifest": {
+      "files": 166512,
+      "bytes": 279258348,
+      "sha256": "74a9dc68abf154068bd5ad0319ee9a7289476dc5bf87cf51a40da66de62cdfaf"
+     }
     },
-    "artic-agent": {
-      "seconds": 300,
-      "timeout": true
+    "candidate_warm_noop_before": {
+     "seconds": 13.252875,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 6.14,
+     "system_seconds": 17.37,
+     "peak_rss_kib": 339020,
+     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 13.220542 seconds\n",
+     "stderr_tail": ""
+    },
+    "candidate_cold_noop": {
+     "seconds": 71.651861,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 11.39,
+     "system_seconds": 60.81,
+     "peak_rss_kib": 337864,
+     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 71.570708 seconds\n",
+     "stderr_tail": "",
+     "drop_caches_error": null
+    },
+    "candidate_warm_noop": [
+     {
+      "seconds": 3.728524,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.66,
+      "system_seconds": 4.74,
+      "peak_rss_kib": 338092,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.696597 seconds\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 6.020881,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 8.34,
+      "system_seconds": 7.51,
+      "peak_rss_kib": 360704,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 5.978608 seconds\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 4.142564,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.9,
+      "system_seconds": 5.72,
+      "peak_rss_kib": 360740,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 4.113661 seconds\n",
+      "stderr_tail": ""
+     }
+    ],
+    "candidate_status": [
+     {
+      "seconds": 3.92216,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.59,
+      "system_seconds": 4.88,
+      "peak_rss_kib": 337948,
+      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 3.410804,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.54,
+      "system_seconds": 3.78,
+      "peak_rss_kib": 360660,
+      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stderr_tail": ""
+     }
+    ],
+    "search_index": {
+     "seconds": 7.32827,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 5.52,
+     "system_seconds": 1.7,
+     "peak_rss_kib": 1092348,
+     "stdout_tail": "{\n  \"families\": {\n    \"artworks\": 140127,\n    \"artists\": 15317,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"articles\": 590,\n    \"pages\": 217,\n    \"publications\": 272,\n    \"press\": 400,\n    \"educator\": 68,\n    \"highlights\": 52\n  },\n  \"records\": 166251,\n  \"bytes\": 129747532,\n  \"seconds\": 7.134\n}\n",
+     "stderr_tail": ""
+    },
+    "candidate_single_update": {
+     "seconds": 4.58199,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 5.25,
+     "system_seconds": 6.46,
+     "peak_rss_kib": 350492,
+     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 4.539555 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 4.360141,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 5.1,
+      "system_seconds": 5.9,
+      "peak_rss_kib": 350408,
+      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 4.323404 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_ten_update": {
+     "seconds": 4.140141,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.77,
+     "system_seconds": 5.52,
+     "peak_rss_kib": 372900,
+     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 4.109064 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 3.635429,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.72,
+      "system_seconds": 3.89,
+      "peak_rss_kib": 373168,
+      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 3.608254 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_hundred_update": {
+     "seconds": 3.261917,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.21,
+     "system_seconds": 3.25,
+     "peak_rss_kib": 350636,
+     "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.230971 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 3.583384,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.81,
+      "system_seconds": 4.05,
+      "peak_rss_kib": 372964,
+      "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.558167 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_shared_template_update": {
+     "seconds": 98.736129,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 280.57,
+     "system_seconds": 56.93,
+     "peak_rss_kib": 394820,
+     "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n\ud83d\udce6 140127 files rebuilt successfully\ntime taken: 98.516026 seconds\n",
+     "stderr_tail": ""
+    },
+    "candidate_dirty_all": {
+     "incremental": {
+      "seconds": 173.268053,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 338.48,
+      "system_seconds": 126.83,
+      "peak_rss_kib": 421620,
+      "stdout_tail": "me/creative-activities-2/journeymaker-426.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/journeymaker.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/first-time-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/members.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html \u2192 1 file\n  \u21b3 dependency changed: content/yady-rivero.html \u2192 1 file\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n\ud83d\udce6 166512 files rebuilt successfully\ntime taken: 172.885946 seconds\n",
+      "stderr_tail": ""
+     },
+     "oracle": {
+      "seconds": 133.054949,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 328.45,
+      "system_seconds": 88.31,
+      "peak_rss_kib": 365584,
+      "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 132.707738 seconds\n",
+      "stderr_tail": ""
+     },
+     "equivalence": {
+      "equal": true,
+      "full_success": true,
+      "incremental_output": {
+       "files": 166522,
+       "bytes": 3107983464,
+       "sha256": "919f2d14d535006933d718929dc52894ef85430ad9b5ac01952ab9ef9cc96191"
+      },
+      "forced_output": {
+       "files": 166522,
+       "bytes": 3107983464,
+       "sha256": "919f2d14d535006933d718929dc52894ef85430ad9b5ac01952ab9ef9cc96191"
+      },
+      "incremental_metadata": {
+       "files": 166512,
+       "bytes": 279258348,
+       "sha256": "74a9dc68abf154068bd5ad0319ee9a7289476dc5bf87cf51a40da66de62cdfaf"
+      },
+      "forced_metadata": {
+       "files": 166512,
+       "bytes": 279258348,
+       "sha256": "74a9dc68abf154068bd5ad0319ee9a7289476dc5bf87cf51a40da66de62cdfaf"
+      }
+     }
+    },
+    "v415_full": {
+     "seconds": 143.264922,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 330.74,
+     "system_seconds": 109.89,
+     "peak_rss_kib": 372588,
+     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 142.943708 seconds\n",
+     "stderr_tail": "",
+     "output_manifest": {
+      "files": 166512,
+      "bytes": 2978235932,
+      "sha256": "206a4e3052c8b83e4a3bd70e99cb2a9eb2449c721b59aec9f85ab276a58e8a05"
+     },
+     "metadata_manifest": {
+      "files": 166512,
+      "bytes": 279258348,
+      "sha256": "74a9dc68abf154068bd5ad0319ee9a7289476dc5bf87cf51a40da66de62cdfaf"
+     }
+    },
+    "v415_output_equal_candidate": false,
+    "v415_metadata_equal_candidate": true,
+    "v415_noop_probe": {
+     "seconds": 120.107243,
+     "exit_code": null,
+     "timeout": true,
+     "user_seconds": null,
+     "system_seconds": null,
+     "peak_rss_kib": null,
+     "stdout_tail": "",
+     "stderr_tail": ""
+    },
+    "complete_pipeline": {
+     "seconds": 519.687139,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 442.25,
+     "system_seconds": 244.09,
+     "peak_rss_kib": 1314036,
+     "stdout_tail": "blication_articles\": 30,\n    \"digital_publication_content\": 23,\n    \"digital_publications\": 24,\n    \"educator_resource\": 68,\n    \"educator_resources\": 1,\n    \"events\": 2942,\n    \"exhibitions\": 6270,\n    \"galleries\": 179,\n    \"generic_page\": 217,\n    \"highlight\": 52,\n    \"highlights\": 1,\n    \"home\": 1,\n    \"legal\": 1,\n    \"press\": 2,\n    \"press_release\": 400,\n    \"printed_publication\": 219,\n    \"printed_publications\": 1,\n    \"search\": 11,\n    \"unavailable\": 19\n  },\n  \"canonical_routes\": 166512,\n  \"redirects\": 165536,\n  \"path_length_rewrites\": 465,\n  \"collisions\": [],\n  \"generated_html_pages\": 166512,\n  \"note\": \"Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded.\"\n}\n+ /root/cert/bin/nift-v4.16.0 build --all\n{\n  \"families\": {\n    \"artworks\": 140127,\n    \"artists\": 15317,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"articles\": 590,\n    \"pages\": 217,\n    \"publications\": 272,\n    \"press\": 400,\n    \"educator\": 68,\n    \"highlights\": 52\n  },\n  \"records\": 166251,\n  \"bytes\": 129747532,\n  \"seconds\": 9.039\n}\n{\n  \"pipeline\": \"faithful artic\",\n  \"nift_bin\": \"/root/cert/bin/nift-v4.16.0\",\n  \"clean\": {\n    \"removed_pages\": 166512,\n    \"seconds\": 116.437\n  },\n  \"prepare\": {\n    \"seconds\": 137.372,\n    \"routes\": 166512,\n    \"changed_files\": 166512\n  },\n  \"assets_publish\": {\n    \"seconds\": 0.0,\n    \"files\": 8,\n    \"note\": \"committed static assets already in public/assets\"\n  },\n  \"nift_build\": {\n    \"seconds\": 223.125,\n    \"stdout_tail\": [\n      \"\\ud83d\\udce6 166512 files built successfully\",\n      \"time taken: 222.69522 seconds\"\n    ]\n  },\n  \"redirects\": {\n    \"redirects\": 165536,\n    \"rewrites\": 465,\n    \"seconds\": 1.953\n  },\n  \"pruned_stale_html\": 0,\n  \"search_index\": {\n    \"seconds\": 9.039,\n    \"records\": 166251,\n    \"bytes\": 129747532\n  },\n  \"total_seconds\": 503.769,\n  \"canonical_routes\": 166512,\n  \"html_pages\": 166512,\n  \"output_bytes\": 3117205743\n}\n",
+     "stderr_tail": "",
+     "report": {
+      "pipeline": "faithful artic",
+      "nift_bin": "/root/cert/bin/nift-v4.16.0",
+      "clean": {
+       "removed_pages": 166512,
+       "seconds": 116.437
+      },
+      "prepare": {
+       "seconds": 137.372,
+       "routes": 166512,
+       "changed_files": 166512
+      },
+      "assets_publish": {
+       "seconds": 0.0,
+       "files": 8,
+       "note": "committed static assets already in public/assets"
+      },
+      "nift_build": {
+       "seconds": 223.125,
+       "stdout_tail": [
+        "\ud83d\udce6 166512 files built successfully",
+        "time taken: 222.69522 seconds"
+       ]
+      },
+      "redirects": {
+       "redirects": 165536,
+       "rewrites": 465,
+       "seconds": 1.953
+      },
+      "pruned_stale_html": 0,
+      "search_index": {
+       "seconds": 9.039,
+       "records": 166251,
+       "bytes": 129747532
+      },
+      "total_seconds": 503.769,
+      "canonical_routes": 166512,
+      "html_pages": 166512,
+      "output_bytes": 3117205743
+     }
     }
+   },
+   "artic-agent": {
+    "repo": "artic-agent",
+    "prepare": {
+     "seconds": 154.240895,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 58.18,
+     "system_seconds": 52.98,
+     "peak_rss_kib": 1413592,
+     "stdout_tail": "it\": \"0d43699196b1bfc6cc2eec1899aae8a977013a38\",\n  \"upstream_version\": \"6.63\",\n  \"dataset_repository\": \"https://github.com/art-institute-of-chicago/api-data\",\n  \"dataset_commit\": \"f013453f9e26990f9774e4e29b18329ee6a19266\",\n  \"dataset_version\": \"056b459a3ed13e15563b74b359d5d8f3a52fc266\",\n  \"dataset_archive_sha256\": \"dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169\",\n  \"reference_date\": \"2026-12-13\",\n  \"source_record_counts\": {\n    \"artworks\": 140127,\n    \"agents\": 17017,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"galleries\": 179,\n    \"articles\": 590,\n    \"highlights\": 52,\n    \"press_releases\": 400,\n    \"printed_publications\": 219,\n    \"digital_publications\": 23,\n    \"digital_publication_articles\": 42,\n    \"educator_resources\": 68,\n    \"generic_pages\": 217\n  },\n  \"eligible_records\": {\n    \"artworks_all_dataset_records\": 140127,\n    \"artworks_non_deaccessioned\": 133418,\n    \"artworks_deaccessioned\": 6709,\n    \"artists\": 15317,\n    \"galleries\": 179,\n    \"departments\": 15,\n    \"exhibitions\": 6267\n  },\n  \"route_counts\": {\n    \"article\": 590,\n    \"articles\": 1,\n    \"artists\": 15317,\n    \"artworks\": 140127,\n    \"collection\": 1,\n    \"departments\": 15,\n    \"digital_publication_articles\": 30,\n    \"digital_publication_content\": 23,\n    \"digital_publications\": 24,\n    \"educator_resource\": 68,\n    \"educator_resources\": 1,\n    \"events\": 2942,\n    \"exhibitions\": 6270,\n    \"galleries\": 179,\n    \"generic_page\": 217,\n    \"highlight\": 52,\n    \"highlights\": 1,\n    \"home\": 1,\n    \"legal\": 1,\n    \"press\": 2,\n    \"press_release\": 400,\n    \"printed_publication\": 219,\n    \"printed_publications\": 1,\n    \"search\": 11,\n    \"unavailable\": 19\n  },\n  \"canonical_routes\": 166512,\n  \"redirects\": 165536,\n  \"path_length_rewrites\": 465,\n  \"collisions\": [],\n  \"generated_html_pages\": 166512,\n  \"note\": \"Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded.\"\n}\n",
+     "stderr_tail": "",
+     "route_summary": {
+      "upstream_repository": "https://github.com/art-institute-of-chicago/artic.edu",
+      "upstream_commit": "0d43699196b1bfc6cc2eec1899aae8a977013a38",
+      "upstream_version": "6.63",
+      "dataset_repository": "https://github.com/art-institute-of-chicago/api-data",
+      "dataset_commit": "f013453f9e26990f9774e4e29b18329ee6a19266",
+      "dataset_version": "056b459a3ed13e15563b74b359d5d8f3a52fc266",
+      "dataset_archive_sha256": "dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169",
+      "reference_date": "2026-12-13",
+      "source_record_counts": {
+       "artworks": 140127,
+       "agents": 17017,
+       "exhibitions": 6267,
+       "events": 2941,
+       "galleries": 179,
+       "articles": 590,
+       "highlights": 52,
+       "press_releases": 400,
+       "printed_publications": 219,
+       "digital_publications": 23,
+       "digital_publication_articles": 42,
+       "educator_resources": 68,
+       "generic_pages": 217
+      },
+      "eligible_records": {
+       "artworks_all_dataset_records": 140127,
+       "artworks_non_deaccessioned": 133418,
+       "artworks_deaccessioned": 6709,
+       "artists": 15317,
+       "galleries": 179,
+       "departments": 15,
+       "exhibitions": 6267
+      },
+      "route_counts": {
+       "article": 590,
+       "articles": 1,
+       "artists": 15317,
+       "artworks": 140127,
+       "collection": 1,
+       "departments": 15,
+       "digital_publication_articles": 30,
+       "digital_publication_content": 23,
+       "digital_publications": 24,
+       "educator_resource": 68,
+       "educator_resources": 1,
+       "events": 2942,
+       "exhibitions": 6270,
+       "galleries": 179,
+       "generic_page": 217,
+       "highlight": 52,
+       "highlights": 1,
+       "home": 1,
+       "legal": 1,
+       "press": 2,
+       "press_release": 400,
+       "printed_publication": 219,
+       "printed_publications": 1,
+       "search": 11,
+       "unavailable": 19
+      },
+      "canonical_routes": 166512,
+      "redirects": 165536,
+      "path_length_rewrites": 465,
+      "collisions": [],
+      "generated_html_pages": 166512,
+      "note": "Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded."
+     }
+    },
+    "candidate_full": {
+     "seconds": 100.151245,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 196.41,
+     "system_seconds": 92.63,
+     "peak_rss_kib": 336300,
+     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 99.777189 seconds\n",
+     "stderr_tail": "",
+     "output_manifest": {
+      "files": 166512,
+      "bytes": 670418779,
+      "sha256": "37c4566d9844662fde372e372127ee8eead2f823e5c1a0bb8f991e339856be3b"
+     },
+     "metadata_manifest": {
+      "files": 166512,
+      "bytes": 200185661,
+      "sha256": "820a4a44ec8537ab733ab54829236b8f7038c7c260af3403a341b3af53a9ef2e"
+     }
+    },
+    "candidate_warm_noop_before": {
+     "seconds": 19.319138,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 7.13,
+     "system_seconds": 27.17,
+     "peak_rss_kib": 337968,
+     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 19.248052 seconds\n",
+     "stderr_tail": ""
+    },
+    "candidate_cold_noop": {
+     "seconds": 75.624695,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 11.22,
+     "system_seconds": 64.6,
+     "peak_rss_kib": 337800,
+     "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 75.554107 seconds\n",
+     "stderr_tail": "",
+     "drop_caches_error": null
+    },
+    "candidate_warm_noop": [
+     {
+      "seconds": 4.438742,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.22,
+      "system_seconds": 6.71,
+      "peak_rss_kib": 360368,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 4.405597 seconds\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 3.219711,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 3.95,
+      "system_seconds": 3.4,
+      "peak_rss_kib": 383028,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.190027 seconds\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 3.533197,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.44,
+      "system_seconds": 3.74,
+      "peak_rss_kib": 360344,
+      "stdout_tail": "\u2713 166512 tracked files are up to date\ntime taken: 3.506138 seconds\n",
+      "stderr_tail": ""
+     }
+    ],
+    "candidate_status": [
+     {
+      "seconds": 3.13257,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 3.75,
+      "system_seconds": 3.43,
+      "peak_rss_kib": 360456,
+      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stderr_tail": ""
+     },
+     {
+      "seconds": 3.641582,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.41,
+      "system_seconds": 4.3,
+      "peak_rss_kib": 360576,
+      "stdout_tail": "Nift status\n\u2713 all 166512 tracked files are up to date\n",
+      "stderr_tail": ""
+     }
+    ],
+    "search_index": {
+     "seconds": 5.145298,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.25,
+     "system_seconds": 0.8,
+     "peak_rss_kib": 486048,
+     "stdout_tail": "{\n  \"families\": {\n    \"artworks\": 140127,\n    \"artists\": 15317,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"articles\": 590,\n    \"pages\": 217,\n    \"publications\": 272,\n    \"press\": 400,\n    \"educator\": 68,\n    \"highlights\": 52\n  },\n  \"records\": 166251,\n  \"bytes\": 54502608,\n  \"format\": \"compact-row-arrays-v1\",\n  \"seconds\": 4.975\n}\n",
+     "stderr_tail": ""
+    },
+    "candidate_single_update": {
+     "seconds": 4.011602,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.19,
+     "system_seconds": 5.75,
+     "peak_rss_kib": 372696,
+     "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.971569 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 3.319589,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 3.84,
+      "system_seconds": 3.62,
+      "peak_rss_kib": 350172,
+      "stdout_tail": "built artworks/134020/scarab-menkheperura-thutmose-iv\n    \u21b3 dependency changed: content/artworks/134020/scarab-menkheperura-thutmose-iv.html\n\ud83d\udce6 1 file rebuilt successfully\ntime taken: 3.293115 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_ten_update": {
+     "seconds": 3.787177,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.42,
+     "system_seconds": 4.73,
+     "peak_rss_kib": 350240,
+     "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 3.754972 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 4.531385,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 4.82,
+      "system_seconds": 6.49,
+      "peak_rss_kib": 395404,
+      "stdout_tail": "built artworks/9/interior-of-st-mark-s-venice\n    \u21b3 dependency changed: content/artworks/9/interior-of-st-mark-s-venice.html\nbuilt artworks/27/remembrance-of-italy\n    \u21b3 dependency changed: content/artworks/27/remembrance-of-italy.html\nbuilt artworks/28/souvenir-of-tuscany\n    \u21b3 dependency changed: content/artworks/28/souvenir-of-tuscany.html\nbuilt artworks/30/the-battle-around-the-shield-and-lance\n    \u21b3 dependency changed: content/artworks/30/the-battle-around-the-shield-and-lance.html\nbuilt artworks/32/st-jerome-praying\n    \u21b3 dependency changed: content/artworks/32/st-jerome-praying.html\nbuilt artworks/33/the-marriage-of-the-virgin\n    \u21b3 dependency changed: content/artworks/33/the-marriage-of-the-virgin.html\nbuilt artworks/34/joseph-sold-by-his-brothers\n    \u21b3 dependency changed: content/artworks/34/joseph-sold-by-his-brothers.html\nbuilt artworks/36/saint-jerome\n    \u21b3 dependency changed: content/artworks/36/saint-jerome.html\nbuilt artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen\n    \u21b3 dependency changed: content/artworks/38/portrait-of-jacques-nicolas-colbert-archbishop-of-rouen.html\nbuilt artworks/40/andromeda\n    \u21b3 dependency changed: content/artworks/40/andromeda.html\n\ud83d\udce6 10 files rebuilt successfully\ntime taken: 4.487273 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_hundred_update": {
+     "seconds": 3.781788,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 4.4,
+     "system_seconds": 4.05,
+     "peak_rss_kib": 372868,
+     "stdout_tail": "\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 3.751356 seconds\n",
+     "stderr_tail": "",
+     "reset_after": {
+      "seconds": 6.301465,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 9.07,
+      "system_seconds": 8.24,
+      "peak_rss_kib": 372996,
+      "stdout_tail": "e\n  \u21b3 dependency changed: content/artworks/71/old-oaks-at-bas-breau.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/72/the-bull.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/74/three-oriental-figures-jacob-and-laban.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/75/portrait-of-rembrandt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/77/jan-de-wael.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/79/saint-john-the-evangelist.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/81/lame-beggar-asking-for-alms-from-t-is-al-verwart-gaern-it-s-already-confusing.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/83/three-bears-plate-ten-from-four-legged-animals.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/85/a-warrior-in-full-armor-in-a-grotto.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/86/two-warriors-one-seated-asleep-on-a-foreground-rock-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/87/a-warrior-sits-on-a-block-and-gestures-two-figure-are-behind-him-from-figurine-series.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/89/rest-on-the-flight-into-egypt.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/90/country-people-and-cows.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/91/saint-william-of-maleval.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/93/geese-in-a-farmyard.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/95/daniel-mytens.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/97/inigo-jones.html \u2192 1 file\n  \u21b3 dependency changed: content/artworks/99/jan-lievens.html \u2192 1 file\naffected files: artworks/44/the-prophet-amos, artworks/45/the-battle-of-cascina, artworks/46/portrait-bust-of-a-woman-with-a-large-collar-from-perfect-school-to-learn-how-to-draw-the-entire-human-body-english-translation, artworks/48/mower-honing-a-scythe, artworks/49/l-auberge-du-soleil-levant  +95 more\n\ud83d\udce6 100 files rebuilt successfully\ntime taken: 6.27109 seconds\n",
+      "stderr_tail": ""
+     }
+    },
+    "candidate_shared_template_update": {
+     "seconds": 71.49628,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 178.72,
+     "system_seconds": 50.97,
+     "peak_rss_kib": 395644,
+     "stdout_tail": "rebuild causes:\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +140122 more\n\ud83d\udce6 140127 files rebuilt successfully\ntime taken: 71.218929 seconds\n",
+     "stderr_tail": ""
+    },
+    "candidate_dirty_all": {
+     "incremental": {
+      "seconds": 115.35076,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 211.02,
+      "system_seconds": 79.87,
+      "peak_rss_kib": 425876,
+      "stdout_tail": "me/creative-activities-2/journeymaker-426.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/bring-the-museum-home/creative-activities-2/writing-prompts.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/family-friendly-artwork-labels.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/in-your-neighborhood.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/families-2/journeymaker.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/first-time-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/call-for-submissions-chicago-public-schools-student-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/k-12-student-groups/summer-youth-groups.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/members.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/spanish-speaking-visitors.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/art-as-resistance-a-teen-art-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/call-for-submissions-a-teen-photography-showcase.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/opportunities-for-teens.html \u2192 1 file\n  \u21b3 dependency changed: content/visit/whos-visiting/teens-2/teen-audio-guide.html \u2192 1 file\n  \u21b3 dependency changed: content/yady-rivero.html \u2192 1 file\n  \u21b3 dependency changed: templates/artworks/show.html \u2192 140127 files\naffected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more\n\ud83d\udce6 166512 files rebuilt successfully\ntime taken: 114.169042 seconds\n",
+      "stderr_tail": ""
+     },
+     "oracle": {
+      "seconds": 93.628387,
+      "exit_code": 0,
+      "timeout": false,
+      "user_seconds": 203.94,
+      "system_seconds": 66.82,
+      "peak_rss_kib": 366296,
+      "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 93.293859 seconds\n",
+      "stderr_tail": ""
+     },
+     "equivalence": {
+      "equal": true,
+      "full_success": true,
+      "incremental_output": {
+       "files": 166522,
+       "bytes": 729583723,
+       "sha256": "0a9eabf90fe98e55a9a80505b4df1891a7007955e84d4721319e19088c84dd09"
+      },
+      "forced_output": {
+       "files": 166522,
+       "bytes": 729583723,
+       "sha256": "0a9eabf90fe98e55a9a80505b4df1891a7007955e84d4721319e19088c84dd09"
+      },
+      "incremental_metadata": {
+       "files": 166512,
+       "bytes": 200185661,
+       "sha256": "820a4a44ec8537ab733ab54829236b8f7038c7c260af3403a341b3af53a9ef2e"
+      },
+      "forced_metadata": {
+       "files": 166512,
+       "bytes": 200185661,
+       "sha256": "820a4a44ec8537ab733ab54829236b8f7038c7c260af3403a341b3af53a9ef2e"
+      }
+     }
+    },
+    "v415_full": {
+     "seconds": 106.211786,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 209.21,
+     "system_seconds": 92.22,
+     "peak_rss_kib": 371972,
+     "stdout_tail": "\ud83d\udce6 166512 files built successfully\ntime taken: 105.879417 seconds\n",
+     "stderr_tail": "",
+     "output_manifest": {
+      "files": 166512,
+      "bytes": 675081115,
+      "sha256": "4af35cebaeebdb7247301f55062b41ccf78a6ce930125d3b8f20ae23ebb13a0b"
+     },
+     "metadata_manifest": {
+      "files": 166512,
+      "bytes": 200185661,
+      "sha256": "820a4a44ec8537ab733ab54829236b8f7038c7c260af3403a341b3af53a9ef2e"
+     }
+    },
+    "v415_output_equal_candidate": false,
+    "v415_metadata_equal_candidate": true,
+    "v415_noop_probe": {
+     "seconds": 120.107948,
+     "exit_code": null,
+     "timeout": true,
+     "user_seconds": null,
+     "system_seconds": null,
+     "peak_rss_kib": null,
+     "stdout_tail": "",
+     "stderr_tail": ""
+    },
+    "complete_pipeline": {
+     "seconds": 486.019529,
+     "exit_code": 0,
+     "timeout": false,
+     "user_seconds": 319.59,
+     "system_seconds": 233.83,
+     "peak_rss_kib": 1419408,
+     "stdout_tail": "lication_content\": 23,\n    \"digital_publications\": 24,\n    \"educator_resource\": 68,\n    \"educator_resources\": 1,\n    \"events\": 2942,\n    \"exhibitions\": 6270,\n    \"galleries\": 179,\n    \"generic_page\": 217,\n    \"highlight\": 52,\n    \"highlights\": 1,\n    \"home\": 1,\n    \"legal\": 1,\n    \"press\": 2,\n    \"press_release\": 400,\n    \"printed_publication\": 219,\n    \"printed_publications\": 1,\n    \"search\": 11,\n    \"unavailable\": 19\n  },\n  \"canonical_routes\": 166512,\n  \"redirects\": 165536,\n  \"path_length_rewrites\": 465,\n  \"collisions\": [],\n  \"generated_html_pages\": 166512,\n  \"note\": \"Canonical route counts include all dataset-supported public routes; Twill-only CMS pages, forms, tours, kiosk/mirador and authenticated functionality are unavailable and excluded.\"\n}\n+ /root/cert/bin/nift-v4.16.0 build --all\n{\n  \"families\": {\n    \"artworks\": 140127,\n    \"artists\": 15317,\n    \"exhibitions\": 6267,\n    \"events\": 2941,\n    \"articles\": 590,\n    \"pages\": 217,\n    \"publications\": 272,\n    \"press\": 400,\n    \"educator\": 68,\n    \"highlights\": 52\n  },\n  \"records\": 166251,\n  \"bytes\": 54502608,\n  \"format\": \"compact-row-arrays-v1\",\n  \"seconds\": 5.556\n}\n{\n  \"pipeline\": \"agent-oriented artic\",\n  \"nift_bin\": \"/root/cert/bin/nift-v4.16.0\",\n  \"clean\": {\n    \"removed_pages\": 166512,\n    \"seconds\": 141.381\n  },\n  \"prepare\": {\n    \"seconds\": 127.814,\n    \"routes\": 166512,\n    \"changed_files\": 166512\n  },\n  \"assets_publish\": {\n    \"seconds\": 0.0,\n    \"files\": 3,\n    \"note\": \"committed static assets already in public/assets\"\n  },\n  \"nift_build\": {\n    \"seconds\": 182.667,\n    \"stdout_tail\": [\n      \"\\ud83d\\udce6 166512 files built successfully\",\n      \"time taken: 182.208133 seconds\"\n    ]\n  },\n  \"redirects\": {\n    \"redirects\": 165536,\n    \"rewrites\": 465,\n    \"seconds\": 0.502\n  },\n  \"pruned_stale_html\": 0,\n  \"search_index\": {\n    \"seconds\": 5.556,\n    \"records\": 166251,\n    \"bytes\": 54502608\n  },\n  \"total_seconds\": 471.098,\n  \"canonical_routes\": 166512,\n  \"html_pages\": 166512,\n  \"output_bytes\": 736718311\n}\n",
+     "stderr_tail": "",
+     "report": {
+      "pipeline": "agent-oriented artic",
+      "nift_bin": "/root/cert/bin/nift-v4.16.0",
+      "clean": {
+       "removed_pages": 166512,
+       "seconds": 141.381
+      },
+      "prepare": {
+       "seconds": 127.814,
+       "routes": 166512,
+       "changed_files": 166512
+      },
+      "assets_publish": {
+       "seconds": 0.0,
+       "files": 3,
+       "note": "committed static assets already in public/assets"
+      },
+      "nift_build": {
+       "seconds": 182.667,
+       "stdout_tail": [
+        "\ud83d\udce6 166512 files built successfully",
+        "time taken: 182.208133 seconds"
+       ]
+      },
+      "redirects": {
+       "redirects": 165536,
+       "rewrites": 465,
+       "seconds": 0.502
+      },
+      "pruned_stale_html": 0,
+      "search_index": {
+       "seconds": 5.556,
+       "records": 166251,
+       "bytes": 54502608
+      },
+      "total_seconds": 471.098,
+      "canonical_routes": 166512,
+      "html_pages": 166512,
+      "output_bytes": 736718311
+     }
+    }
+   }
   },
-  "pipeline_label_note": "Agent embedded build reports carry \"pipeline\": \"faithful artic\" because the host snapshot predated the build.py label fix; the measured source is the agent-oriented artic-agent pipeline."
+  "comparison": {
+   "artic": {
+    "v4_16_full_seconds": 119.133295,
+    "v4_15_full_seconds": 143.264922,
+    "output_equal": false,
+    "metadata_equal": true
+   },
+   "artic-agent": {
+    "v4_16_full_seconds": 100.151245,
+    "v4_15_full_seconds": 106.211786,
+    "output_equal": false,
+    "metadata_equal": true
+   }
+  }
+ },
+ "implementations": {
+  "artic": {
+   "full_pipeline_runs": [
+    {
+     "run": 1,
+     "seconds": 519.687139,
+     "peak_rss_mb": 1283.2,
+     "rc": 0
+    }
+   ],
+   "prepare_runs": [
+    {
+     "run": 1,
+     "seconds": 257.563889,
+     "peak_rss_mb": 1408.1,
+     "rc": 0
+    }
+   ],
+   "nift_full_runs": [
+    {
+     "run": 1,
+     "seconds": 119.133295,
+     "peak_rss_mb": 348.3,
+     "rc": 0
+    }
+   ],
+   "search_index_runs": [
+    {
+     "run": 1,
+     "seconds": 7.32827,
+     "peak_rss_mb": 1066.7,
+     "rc": 0,
+     "records": 166251,
+     "bytes": 54502608
+    }
+   ],
+   "scaling": [
+    {
+     "artwork_limit": 1000,
+     "routes": 27385,
+     "html_files": 27385,
+     "nift_build_all": {
+      "seconds": 14.926,
+      "peak_rss_mb": 69.6,
+      "rc": 0
+     },
+     "output_bytes": 389790058
+    },
+    {
+     "artwork_limit": 10000,
+     "routes": 36385,
+     "html_files": 36385,
+     "nift_build_all": {
+      "seconds": 19.559,
+      "peak_rss_mb": 85.1,
+      "rc": 0
+     },
+     "output_bytes": 559417451
+    },
+    {
+     "artwork_limit": 50000,
+     "routes": 76385,
+     "html_files": 76385,
+     "nift_build_all": {
+      "seconds": 46.056,
+      "peak_rss_mb": 160.2,
+      "rc": 0
+     },
+     "output_bytes": 1303165962
+    },
+    {
+     "artwork_limit": 100000,
+     "routes": 126385,
+     "html_files": 126385,
+     "nift_build_all": {
+      "seconds": 76.911,
+      "peak_rss_mb": 257.5,
+      "rc": 0
+     },
+     "output_bytes": 2232098994
+    },
+    {
+     "artwork_limit": "full",
+     "routes": 166512,
+     "html_files": 166512,
+     "nift_build_all": {
+      "seconds": 110.763,
+      "peak_rss_mb": 351.8,
+      "rc": 0
+     },
+     "output_bytes": 2975619368
+    }
+   ],
+   "incremental_10k": {
+    "noop": [
+     {
+      "run": 1,
+      "seconds": 3.728524,
+      "peak_rss_mb": 330.2,
+      "rc": 0
+     },
+     {
+      "run": 2,
+      "seconds": 6.020881,
+      "peak_rss_mb": 352.2,
+      "rc": 0
+     },
+     {
+      "run": 3,
+      "seconds": 4.142564,
+      "peak_rss_mb": 352.3,
+      "rc": 0
+     }
+    ],
+    "single_update": [
+     {
+      "run": 1,
+      "seconds": 4.58199,
+      "peak_rss_mb": 342.3,
+      "rc": 0
+     }
+    ],
+    "batch10_update": [
+     {
+      "run": 1,
+      "seconds": 4.140141,
+      "peak_rss_mb": 364.2,
+      "rc": 0
+     }
+    ],
+    "shared_template": [
+     {
+      "run": 1,
+      "seconds": 98.736129,
+      "peak_rss_mb": 385.6,
+      "rc": 0
+     }
+    ]
+   }
+  },
+  "artic-agent": {
+   "full_pipeline_runs": [
+    {
+     "run": 1,
+     "seconds": 486.019529,
+     "peak_rss_mb": 1386.1,
+     "rc": 0
+    }
+   ],
+   "prepare_runs": [
+    {
+     "run": 1,
+     "seconds": 154.240895,
+     "peak_rss_mb": 1380.5,
+     "rc": 0
+    }
+   ],
+   "nift_full_runs": [
+    {
+     "run": 1,
+     "seconds": 100.151245,
+     "peak_rss_mb": 328.4,
+     "rc": 0
+    }
+   ],
+   "search_index_runs": [
+    {
+     "run": 1,
+     "seconds": 5.145298,
+     "peak_rss_mb": 474.7,
+     "rc": 0,
+     "records": 166251,
+     "bytes": 54502608
+    }
+   ],
+   "scaling": [
+    {
+     "artwork_limit": 1000,
+     "routes": 27385,
+     "html_files": 27385,
+     "nift_build_all": {
+      "seconds": 12.722,
+      "peak_rss_mb": 69.2,
+      "rc": 0
+     },
+     "output_bytes": 84764437
+    },
+    {
+     "artwork_limit": 10000,
+     "routes": 36385,
+     "html_files": 36385,
+     "nift_build_all": {
+      "seconds": 13.862,
+      "peak_rss_mb": 83.6,
+      "rc": 0
+     },
+     "output_bytes": 123322646
+    },
+    {
+     "artwork_limit": 50000,
+     "routes": 76385,
+     "html_files": 76385,
+     "nift_build_all": {
+      "seconds": 33.91,
+      "peak_rss_mb": 161.3,
+      "rc": 0
+     },
+     "output_bytes": 288805199
+    },
+    {
+     "artwork_limit": 100000,
+     "routes": 126385,
+     "html_files": 126385,
+     "nift_build_all": {
+      "seconds": 59.693,
+      "peak_rss_mb": 255.4,
+      "rc": 0
+     },
+     "output_bytes": 497830131
+    },
+    {
+     "artwork_limit": "full",
+     "routes": 166512,
+     "html_files": 166512,
+     "nift_build_all": {
+      "seconds": 86.855,
+      "peak_rss_mb": 350.3,
+      "rc": 0
+     },
+     "output_bytes": 665309266
+    }
+   ],
+   "incremental_10k": {
+    "noop": [
+     {
+      "run": 1,
+      "seconds": 4.438742,
+      "peak_rss_mb": 351.9,
+      "rc": 0
+     },
+     {
+      "run": 2,
+      "seconds": 3.219711,
+      "peak_rss_mb": 374.1,
+      "rc": 0
+     },
+     {
+      "run": 3,
+      "seconds": 3.533197,
+      "peak_rss_mb": 351.9,
+      "rc": 0
+     }
+    ],
+    "single_update": [
+     {
+      "run": 1,
+      "seconds": 4.011602,
+      "peak_rss_mb": 364.0,
+      "rc": 0
+     }
+    ],
+    "batch10_update": [
+     {
+      "run": 1,
+      "seconds": 3.787177,
+      "peak_rss_mb": 342.0,
+      "rc": 0
+     }
+    ],
+    "shared_template": [
+     {
+      "run": 1,
+      "seconds": 71.49628,
+      "peak_rss_mb": 386.4,
+      "rc": 0
+     }
+    ]
+   }
+  }
+ },
+ "historical_scaling": null,
+ "historical_v415": {
+  "full_pipeline_runs": [
+   {
+    "run": 1,
+    "wall_s": 256.61,
+    "seconds": 256.896,
+    "peak_rss_mb": 1404.0,
+    "rc": 0,
+    "report": {
+     "pipeline": "faithful artic",
+     "nift_bin": "/usr/local/bin/nift",
+     "prepare": {
+      "seconds": 140.784,
+      "routes": 166512,
+      "changed_files": 166513
+     },
+     "assets_publish": {
+      "seconds": 0.0,
+      "files": 3,
+      "note": "committed static assets already in public/assets"
+     },
+     "nift_build": {
+      "seconds": 88.759,
+      "stdout_tail": [
+       "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+       "\ud83d\udce6 166512 files rebuilt successfully",
+       "time taken: 88.548606 seconds"
+      ]
+     },
+     "redirects": {
+      "redirects": 165536,
+      "rewrites": 465,
+      "seconds": 0.499
+     },
+     "search_index": {
+      "seconds": 3.787,
+      "records": 166251,
+      "bytes": 54503238
+     },
+     "total_seconds": 233.851,
+     "canonical_routes": 166512,
+     "html_pages": 166512,
+     "output_bytes": 731585783
+    }
+   },
+   {
+    "run": 2,
+    "wall_s": 235.9,
+    "seconds": 235.941,
+    "peak_rss_mb": 1409.5,
+    "rc": 0,
+    "report": {
+     "pipeline": "faithful artic",
+     "nift_bin": "/usr/local/bin/nift",
+     "prepare": {
+      "seconds": 123.717,
+      "routes": 166512,
+      "changed_files": 166513
+     },
+     "assets_publish": {
+      "seconds": 0.0,
+      "files": 3,
+      "note": "committed static assets already in public/assets"
+     },
+     "nift_build": {
+      "seconds": 87.957,
+      "stdout_tail": [
+       "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+       "\ud83d\udce6 166512 files rebuilt successfully",
+       "time taken: 87.743506 seconds"
+      ]
+     },
+     "redirects": {
+      "redirects": 165536,
+      "rewrites": 465,
+      "seconds": 0.479
+     },
+     "search_index": {
+      "seconds": 3.897,
+      "records": 166251,
+      "bytes": 54503238
+     },
+     "total_seconds": 216.075,
+     "canonical_routes": 166512,
+     "html_pages": 166512,
+     "output_bytes": 731585783
+    }
+   },
+   {
+    "run": 3,
+    "wall_s": 227.26,
+    "seconds": 227.295,
+    "peak_rss_mb": 1409.4,
+    "rc": 0,
+    "report": {
+     "pipeline": "faithful artic",
+     "nift_bin": "/usr/local/bin/nift",
+     "prepare": {
+      "seconds": 121.721,
+      "routes": 166512,
+      "changed_files": 166513
+     },
+     "assets_publish": {
+      "seconds": 0.0,
+      "files": 3,
+      "note": "committed static assets already in public/assets"
+     },
+     "nift_build": {
+      "seconds": 82.779,
+      "stdout_tail": [
+       "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+       "\ud83d\udce6 166512 files rebuilt successfully",
+       "time taken: 82.608948 seconds"
+      ]
+     },
+     "redirects": {
+      "redirects": 165536,
+      "rewrites": 465,
+      "seconds": 0.439
+     },
+     "search_index": {
+      "seconds": 3.676,
+      "records": 166251,
+      "bytes": 54503238
+     },
+     "total_seconds": 208.635,
+     "canonical_routes": 166512,
+     "html_pages": 166512,
+     "output_bytes": 731585783
+    }
+   }
+  ],
+  "incremental_10k": {
+   "subset_routes": 36385,
+   "baseline_build": {
+    "seconds": 15.504,
+    "peak_rss_mb": 81.7
+   },
+   "noop": [
+    {
+     "run": 1,
+     "seconds": 40.064,
+     "peak_rss_mb": 63.8,
+     "rc": 0
+    },
+    {
+     "run": 2,
+     "seconds": 38.4,
+     "peak_rss_mb": 64.0,
+     "rc": 0
+    }
+   ],
+   "single_update": [
+    {
+     "run": 1,
+     "seconds": 35.943,
+     "peak_rss_mb": 65.1,
+     "rc": 0
+    },
+    {
+     "run": 2,
+     "seconds": 38.775,
+     "peak_rss_mb": 65.3,
+     "rc": 0
+    }
+   ],
+   "batch10_update": [
+    {
+     "run": 1,
+     "seconds": 38.952,
+     "peak_rss_mb": 65.1,
+     "rc": 0
+    },
+    {
+     "run": 2,
+     "seconds": 37.153,
+     "peak_rss_mb": 65.2,
+     "rc": 0
+    }
+   ],
+   "shared_template": [
+    {
+     "run": 1,
+     "seconds": 51.544,
+     "peak_rss_mb": 85.6,
+     "rc": 0
+    },
+    {
+     "run": 2,
+     "seconds": 35.966,
+     "peak_rss_mb": 63.9,
+     "rc": 0
+    }
+   ]
+  }
+ }
 }

@@ -1,0 +1,595 @@
+{
+  "machine": {
+    "cpu": "AMD EPYC 7713 64-Core Processor",
+    "vcpus": 4,
+    "kernel": "7.0.0-48-generic",
+    "os": "Ubuntu 26.04.1 LTS",
+    "mem_kb": 8126436,
+    "nift_sha256": "8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd",
+    "nift_version": "Nift v4.15.0",
+    "type": "Linode g6-standard-4 4 vCPU / 8 GiB",
+    "region": "us-east"
+  },
+  "timestamp": "2026-12-17T16:29:06Z",
+  "implementations": {
+    "artic": {
+      "full_pipeline_runs": [
+        {
+          "run": 1,
+          "seconds": 287.713,
+          "peak_rss_mb": 1412.6
+        },
+        {
+          "run": 2,
+          "seconds": 269.634,
+          "peak_rss_mb": 1412.4
+        },
+        {
+          "run": 3,
+          "seconds": 279.049,
+          "peak_rss_mb": 1412.2
+        },
+        {
+          "run": 4,
+          "seconds": 282.349,
+          "peak_rss_mb": 1413.0
+        },
+        {
+          "run": 5,
+          "seconds": 269.563,
+          "peak_rss_mb": 1413.0
+        }
+      ],
+      "detailed_pipeline_reference": {
+        "seconds": 318.446,
+        "peak_rss_mb": 1411.4,
+        "report": {
+          "pipeline": "faithful artic",
+          "nift_bin": "/usr/local/bin/nift",
+          "prepare": {
+            "seconds": 152.909,
+            "routes": 166512,
+            "changed_files": 166513
+          },
+          "assets_publish": {
+            "seconds": 0.0,
+            "files": 7,
+            "note": "committed static assets already in public/assets"
+          },
+          "nift_build": {
+            "seconds": 128.14,
+            "stdout_tail": [
+              "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+              "\ud83d\udce6 166512 files rebuilt successfully",
+              "time taken: 127.794191 seconds"
+            ]
+          },
+          "redirects": {
+            "redirects": 165536,
+            "rewrites": 465,
+            "seconds": 0.531
+          },
+          "search_index": {
+            "seconds": 7.748,
+            "records": 166251,
+            "bytes": 129748162
+          },
+          "total_seconds": 289.35,
+          "canonical_routes": 166512,
+          "html_pages": 166512,
+          "output_bytes": 3117140809
+        }
+      },
+      "prepare_runs": [
+        {
+          "run": 1,
+          "seconds": 173.862,
+          "peak_rss_mb": 1415.0,
+          "rc": 0
+        },
+        {
+          "run": 2,
+          "seconds": 128.903,
+          "peak_rss_mb": 1415.6,
+          "rc": 0
+        }
+      ],
+      "nift_full_runs": [
+        {
+          "run": 1,
+          "seconds": 112.484,
+          "peak_rss_mb": 353.2,
+          "rc": 0
+        },
+        {
+          "run": 2,
+          "seconds": 102.486,
+          "peak_rss_mb": 354.9,
+          "rc": 0
+        },
+        {
+          "run": 3,
+          "seconds": 100.892,
+          "peak_rss_mb": 354.7,
+          "rc": 0
+        }
+      ],
+      "search_index_runs": [
+        {
+          "run": 1,
+          "seconds": 7.066,
+          "peak_rss_mb": 1066.9,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 129748162
+        },
+        {
+          "run": 2,
+          "seconds": 4.998,
+          "peak_rss_mb": 1066.8,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 129748162
+        },
+        {
+          "run": 3,
+          "seconds": 4.838,
+          "peak_rss_mb": 1066.9,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 129748162
+        }
+      ],
+      "scaling": [
+        {
+          "artwork_limit": 1000,
+          "routes": 27385,
+          "html_files": 27385,
+          "nift_build_all": {
+            "seconds": 14.926,
+            "peak_rss_mb": 69.6,
+            "rc": 0
+          },
+          "output_bytes": 389790058
+        },
+        {
+          "artwork_limit": 10000,
+          "routes": 36385,
+          "html_files": 36385,
+          "nift_build_all": {
+            "seconds": 19.559,
+            "peak_rss_mb": 85.1,
+            "rc": 0
+          },
+          "output_bytes": 559417451
+        },
+        {
+          "artwork_limit": 50000,
+          "routes": 76385,
+          "html_files": 76385,
+          "nift_build_all": {
+            "seconds": 46.056,
+            "peak_rss_mb": 160.2,
+            "rc": 0
+          },
+          "output_bytes": 1303165962
+        },
+        {
+          "artwork_limit": 100000,
+          "routes": 126385,
+          "html_files": 126385,
+          "nift_build_all": {
+            "seconds": 76.911,
+            "peak_rss_mb": 257.5,
+            "rc": 0
+          },
+          "output_bytes": 2232098994
+        },
+        {
+          "artwork_limit": "full",
+          "routes": 166512,
+          "html_files": 166512,
+          "nift_build_all": {
+            "seconds": 110.763,
+            "peak_rss_mb": 351.8,
+            "rc": 0
+          },
+          "output_bytes": 2975619368
+        }
+      ],
+      "incremental_10k": {
+        "subset_routes": 36385,
+        "baseline_build": {
+          "seconds": 21.828,
+          "peak_rss_mb": 83.9
+        },
+        "noop": [
+          {
+            "run": 1,
+            "seconds": 36.619,
+            "peak_rss_mb": 63.9,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 37.071,
+            "peak_rss_mb": 63.8,
+            "rc": 0
+          }
+        ],
+        "single_update": [
+          {
+            "run": 1,
+            "seconds": 36.509,
+            "peak_rss_mb": 64.9,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 36.116,
+            "peak_rss_mb": 64.9,
+            "rc": 0
+          }
+        ],
+        "batch10_update": [
+          {
+            "run": 1,
+            "seconds": 35.823,
+            "peak_rss_mb": 65.1,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 36.655,
+            "peak_rss_mb": 65.3,
+            "rc": 0
+          }
+        ],
+        "shared_template": [
+          {
+            "run": 1,
+            "seconds": 54.634,
+            "peak_rss_mb": 89.3,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 35.616,
+            "peak_rss_mb": 63.7,
+            "rc": 0
+          }
+        ]
+      }
+    },
+    "artic-agent": {
+      "full_pipeline_runs": [
+        {
+          "run": 1,
+          "wall_s": 256.61,
+          "seconds": 256.896,
+          "peak_rss_mb": 1404.0,
+          "rc": 0,
+          "report": {
+            "pipeline": "faithful artic",
+            "nift_bin": "/usr/local/bin/nift",
+            "prepare": {
+              "seconds": 140.784,
+              "routes": 166512,
+              "changed_files": 166513
+            },
+            "assets_publish": {
+              "seconds": 0.0,
+              "files": 3,
+              "note": "committed static assets already in public/assets"
+            },
+            "nift_build": {
+              "seconds": 88.759,
+              "stdout_tail": [
+                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+                "\ud83d\udce6 166512 files rebuilt successfully",
+                "time taken: 88.548606 seconds"
+              ]
+            },
+            "redirects": {
+              "redirects": 165536,
+              "rewrites": 465,
+              "seconds": 0.499
+            },
+            "search_index": {
+              "seconds": 3.787,
+              "records": 166251,
+              "bytes": 54503238
+            },
+            "total_seconds": 233.851,
+            "canonical_routes": 166512,
+            "html_pages": 166512,
+            "output_bytes": 731585783
+          }
+        },
+        {
+          "run": 2,
+          "wall_s": 235.9,
+          "seconds": 235.941,
+          "peak_rss_mb": 1409.5,
+          "rc": 0,
+          "report": {
+            "pipeline": "faithful artic",
+            "nift_bin": "/usr/local/bin/nift",
+            "prepare": {
+              "seconds": 123.717,
+              "routes": 166512,
+              "changed_files": 166513
+            },
+            "assets_publish": {
+              "seconds": 0.0,
+              "files": 3,
+              "note": "committed static assets already in public/assets"
+            },
+            "nift_build": {
+              "seconds": 87.957,
+              "stdout_tail": [
+                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+                "\ud83d\udce6 166512 files rebuilt successfully",
+                "time taken: 87.743506 seconds"
+              ]
+            },
+            "redirects": {
+              "redirects": 165536,
+              "rewrites": 465,
+              "seconds": 0.479
+            },
+            "search_index": {
+              "seconds": 3.897,
+              "records": 166251,
+              "bytes": 54503238
+            },
+            "total_seconds": 216.075,
+            "canonical_routes": 166512,
+            "html_pages": 166512,
+            "output_bytes": 731585783
+          }
+        },
+        {
+          "run": 3,
+          "wall_s": 227.26,
+          "seconds": 227.295,
+          "peak_rss_mb": 1409.4,
+          "rc": 0,
+          "report": {
+            "pipeline": "faithful artic",
+            "nift_bin": "/usr/local/bin/nift",
+            "prepare": {
+              "seconds": 121.721,
+              "routes": 166512,
+              "changed_files": 166513
+            },
+            "assets_publish": {
+              "seconds": 0.0,
+              "files": 3,
+              "note": "committed static assets already in public/assets"
+            },
+            "nift_build": {
+              "seconds": 82.779,
+              "stdout_tail": [
+                "affected files: artworks/4/priest-and-boy, artworks/9/interior-of-st-mark-s-venice, artworks/11/self-portrait, artworks/16/the-fall-of-the-giants, artworks/19/view-of-ponte-lugano-on-the-anio-from-views-of-rome  +166507 more",
+                "\ud83d\udce6 166512 files rebuilt successfully",
+                "time taken: 82.608948 seconds"
+              ]
+            },
+            "redirects": {
+              "redirects": 165536,
+              "rewrites": 465,
+              "seconds": 0.439
+            },
+            "search_index": {
+              "seconds": 3.676,
+              "records": 166251,
+              "bytes": 54503238
+            },
+            "total_seconds": 208.635,
+            "canonical_routes": 166512,
+            "html_pages": 166512,
+            "output_bytes": 731585783
+          }
+        }
+      ],
+      "prepare_runs": [
+        {
+          "run": 1,
+          "seconds": 133.046,
+          "peak_rss_mb": 1412.3,
+          "rc": 0
+        },
+        {
+          "run": 2,
+          "seconds": 132.034,
+          "peak_rss_mb": 1413.4,
+          "rc": 0
+        }
+      ],
+      "nift_full_runs": [
+        {
+          "run": 1,
+          "seconds": 86.016,
+          "peak_rss_mb": 353.9,
+          "rc": 0
+        },
+        {
+          "run": 2,
+          "seconds": 76.776,
+          "peak_rss_mb": 356.3,
+          "rc": 0
+        },
+        {
+          "run": 3,
+          "seconds": 74.706,
+          "peak_rss_mb": 354.8,
+          "rc": 0
+        }
+      ],
+      "search_index_runs": [
+        {
+          "run": 1,
+          "seconds": 4.755,
+          "peak_rss_mb": 474.4,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 54503238
+        },
+        {
+          "run": 2,
+          "seconds": 4.168,
+          "peak_rss_mb": 475.0,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 54503238
+        },
+        {
+          "run": 3,
+          "seconds": 3.455,
+          "peak_rss_mb": 474.9,
+          "rc": 0,
+          "records": 166251,
+          "bytes": 54503238
+        }
+      ],
+      "scaling": [
+        {
+          "artwork_limit": 1000,
+          "routes": 27385,
+          "html_files": 27385,
+          "nift_build_all": {
+            "seconds": 12.722,
+            "peak_rss_mb": 69.2,
+            "rc": 0
+          },
+          "output_bytes": 84764437
+        },
+        {
+          "artwork_limit": 10000,
+          "routes": 36385,
+          "html_files": 36385,
+          "nift_build_all": {
+            "seconds": 13.862,
+            "peak_rss_mb": 83.6,
+            "rc": 0
+          },
+          "output_bytes": 123322646
+        },
+        {
+          "artwork_limit": 50000,
+          "routes": 76385,
+          "html_files": 76385,
+          "nift_build_all": {
+            "seconds": 33.91,
+            "peak_rss_mb": 161.3,
+            "rc": 0
+          },
+          "output_bytes": 288805199
+        },
+        {
+          "artwork_limit": 100000,
+          "routes": 126385,
+          "html_files": 126385,
+          "nift_build_all": {
+            "seconds": 59.693,
+            "peak_rss_mb": 255.4,
+            "rc": 0
+          },
+          "output_bytes": 497830131
+        },
+        {
+          "artwork_limit": "full",
+          "routes": 166512,
+          "html_files": 166512,
+          "nift_build_all": {
+            "seconds": 86.855,
+            "peak_rss_mb": 350.3,
+            "rc": 0
+          },
+          "output_bytes": 665309266
+        }
+      ],
+      "incremental_10k": {
+        "subset_routes": 36385,
+        "baseline_build": {
+          "seconds": 15.504,
+          "peak_rss_mb": 81.7
+        },
+        "noop": [
+          {
+            "run": 1,
+            "seconds": 40.064,
+            "peak_rss_mb": 63.8,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 38.4,
+            "peak_rss_mb": 64.0,
+            "rc": 0
+          }
+        ],
+        "single_update": [
+          {
+            "run": 1,
+            "seconds": 35.943,
+            "peak_rss_mb": 65.1,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 38.775,
+            "peak_rss_mb": 65.3,
+            "rc": 0
+          }
+        ],
+        "batch10_update": [
+          {
+            "run": 1,
+            "seconds": 38.952,
+            "peak_rss_mb": 65.1,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 37.153,
+            "peak_rss_mb": 65.2,
+            "rc": 0
+          }
+        ],
+        "shared_template": [
+          {
+            "run": 1,
+            "seconds": 51.544,
+            "peak_rss_mb": 85.6,
+            "rc": 0
+          },
+          {
+            "run": 2,
+            "seconds": 35.966,
+            "peak_rss_mb": 63.9,
+            "rc": 0
+          }
+        ]
+      }
+    }
+  },
+  "notes": {
+    "pipeline_samples": "faithful n=5 from interrupted core script log; agent n=3 serialized cold pipeline runs",
+    "stage_samples": "prepare n=2, Nift full n=3, search index n=3 per implementation",
+    "scaling": "Nift page-generation scaling over full prepared corpus with tracked subsets (preprocessing measured separately); total routes = non-artwork + N artwork pages",
+    "incremental": "measured on 10k-artwork subset where Nift incremental metadata scan completes; full-size incremental peak scan measured separately with timeout and reported honestly"
+  },
+  "full_size_incremental_probe": {
+    "artic": {
+      "seconds": 300,
+      "timeout": true
+    },
+    "artic-agent": {
+      "seconds": 300,
+      "timeout": true
+    }
+  },
+  "pipeline_label_note": "Agent embedded build reports carry \"pipeline\": \"faithful artic\" because the host snapshot predated the build.py label fix; the measured source is the agent-oriented artic-agent pipeline."
+}
