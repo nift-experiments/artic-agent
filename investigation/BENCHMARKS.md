@@ -2,6 +2,43 @@
 
 All numbers below come from committed JSON under `evidence/benchmarks/` (including the sanitized `host-lifecycle.json` record); the reproduction scripts are under `benchmarks/`. The controlled host was one on-demand Linode **g6-standard-4** (`us-east`, 4 vCPU AMD EPYC 7713, 8 GiB RAM, Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic), instance `113977052`, created for the campaign and deleted after evidence capture (2.92 h, list price US$0.072/h ≈ US$0.21; account unbilled balance moved US$10.48 → US$10.70; deletion confirmed by HTTP 404 and an empty instance list). No other Linode instances were left running.
 
+## v4.18.0 directory-heavy reconciliation (official release)
+
+Fresh controlled investigation reconciled the historical v4.16.0 Artic warm no-op
+(**~4.1 / 3.5 s**) with the v4.17 campaign's **54.6 / 51.0 s** remeasurement:
+the historical host reproduced seconds-level no-op; fresh g6-standard-4 Ubuntu
+24.04 and g6-dedicated-4 Ubuntu 24.04 instances measured official v4.17.0 at
+~2.6 s and ~2.2 s; the prior 27–28 s host had degraded metadata latency under
+writeback/IO pressure after multi-GB full-build workloads. Artic has ~166k
+unique content/output/metadata directories and ~1M metadata lookups per
+no-op, so metadata latency is the dominant environmental variable. In-place
+edits of hardlinked empty content placeholders affect all linked pages; atomic
+replacement is used for single/ten-page benchmarks.
+
+Official v4.18.0 (Linux SHA-256
+`6e4b9421eda337f204544ba4cea11d361a80fed7645b82f4543cd6141855b9af`) reduces
+registry-open sidecar validation cost with parallel allocation-light checks and
+refreshes only mismatched directory snapshots:
+
+| Metric (166,512 routes) | v4.17.0 official | v4.18.0 official/controlled candidate |
+| --- | ---: | ---: |
+| Warm no-op, g6-standard-4 Ubuntu 26.04 | 1.41 / 1.45 s | **0.94 / 0.95 s** (RSS ~149 MiB) |
+| Warm no-op, g6-standard-4 Ubuntu 24.04 | 2.59–2.82 s | **1.73–2.00 s** |
+| Warm no-op, g6-dedicated-4 Ubuntu 24.04 | 2.16–2.22 s | **1.56–1.70 s** |
+| Atomic single / ten-page edit | — | **~1.89 / ~1.94 s** (Ubuntu 26.04) |
+| Single/ten edit peak RSS | — | ~225 MiB (open gap vs 150 MiB target) |
+| Faithful / agent full build, fresh host | 95.5 / 84.2 s | **87.7 / 87.0 s** ABBA; write-heavy range 124–170 s |
+
+Directory topology (fresh Ubuntu 26.04 host, equivalent 166,512-page fixtures,
+`NIFT_INFO_PACK_THRESHOLD=10`): warm no-op **0.337 s flat**, **0.376 s
+Fitzwilliam-like**, **0.636 s directory-heavy**, **0.751 s Artic-like**; RSS
+53/58/90/114 MiB. 500k/1M exploratory flat and Fitzwilliam-like runs scaled
+roughly linearly; artic-like 500k/1M under write-heavy host pressure reached
+51.8 s / 106.4 s no-op with 325/646 MiB RSS, illustrating the metadata
+sensitivity. 2M/6.3M full builds were not run and are not claimed. Full
+mechanism, host cohorts, raw evidence references and limitations:
+`nift-dev/nift docs/performance/artic-reconciliation-v4.18.0.md`.
+
 ## v4.17.0 official release rebenchmark (2026-12-20)
 
 Dedicated Linode g6-dedicated-4 (4 dedicated vCPU / 8 GiB, AMD EPYC 7713, host `114250335`). Official Linux binary SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319` (archive `0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d`), release commit `876002025adbd8357ebd438334e7baefe6485a13`. Prepared corpus and templates were unchanged from the migration snapshot.
