@@ -1,6 +1,6 @@
 # artic-agent — agent-oriented Art Institute of Chicago migration (Nift Labs experiment)
 
-An unofficial experimental migration of the public-facing [Art Institute of Chicago](https://www.artic.edu/) website to [Nift](https://nift.dev) **v4.15.0**, generated from the museum's publicly released API dataset. Not affiliated with or endorsed by the Art Institute of Chicago.
+An unofficial experimental migration of the public-facing [Art Institute of Chicago](https://www.artic.edu/) website to [Nift](https://nift.dev) **v4.17.0**, generated from the museum's publicly released API dataset. Not affiliated with or endorsed by the Art Institute of Chicago.
 
 This repository is the **agent-oriented** implementation: the same canonical routes and public content coverage as [`nift-experiments/artic`](https://github.com/nift-experiments/artic), but with an aggressively Nift-first architecture designed for AI coding agents and human review. It has no upstream frontend build, no Node/Composer runtime, lean templates and assets, compact row-array search indexes and smaller output.
 
@@ -12,7 +12,7 @@ This repository is the **agent-oriented** implementation: the same canonical rou
 | Public dataset (`art-institute-of-chicago/api-data`) | commit `f013453f9e26990f9774e4e29b18329ee6a19266`, VERSION `056b459a3ed13e15563b74b359d5d8f3a52fc266` (2026-12-13), API `info.json` version 1.16 |
 | Dataset archive SHA-256 | `dbd50658501b2347abb28e65ba407fc8a73a037e97e772e02d71b044130e0169` |
 | Data aggregator reference | `d75fdc297bb60cf29e21065ee7a0498c3f382c20` (VERSION 1.17) |
-| Nift binary | v4.15.0, Linux x86_64 SHA-256 `8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd` |
+| Nift binary | v4.17.0, Linux x86_64 SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319` (release `v4.17.0`, commit `876002025adbd8357ebd438334e7baefe6485a13`) |
 
 ## Scale and coverage
 
@@ -20,17 +20,17 @@ Identical canonical inventory to `artic` (verified by `scripts/verify.py --compa
 
 ## Quick start
 
-Requires Python 3.11+ (stdlib only), Nift **v4.15.0**, ~8 GB disk.
+Requires Python 3.11+ (stdlib only), Nift **v4.17.0**, ~8 GB disk.
 
 ```sh
-export NIFT_BIN=/path/to/nift-4.15.0
+export NIFT_BIN=/path/to/nift-4.17.0
 python3 scripts/fetch_data.py
 python3 scripts/build.py --cold       # prepare -> Nift build -> redirects -> compact search indexes
 python3 scripts/serve.py --port 8080
 python3 scripts/verify.py --compare ../artic
 ```
 
-`scripts/build.py` measures each stage into ephemeral, gitignored `generated/build-report.json`. Preprocessing is `scripts/prepare.py`; page generation is native Nift `nift build --all` (v4.15.0 unchanged); search-index construction is `scripts/build_search_index.py`.
+`scripts/build.py` measures each stage into ephemeral, gitignored `generated/build-report.json`. Preprocessing is `scripts/prepare.py`; page generation is native Nift `nift build --all` (v4.17.0); search-index construction is `scripts/build_search_index.py`.
 
 ## Agent-oriented architecture
 

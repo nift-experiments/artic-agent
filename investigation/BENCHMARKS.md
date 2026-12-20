@@ -2,9 +2,21 @@
 
 All numbers below come from committed JSON under `evidence/benchmarks/` (including the sanitized `host-lifecycle.json` record); the reproduction scripts are under `benchmarks/`. The controlled host was one on-demand Linode **g6-standard-4** (`us-east`, 4 vCPU AMD EPYC 7713, 8 GiB RAM, Ubuntu 26.04.1 LTS, kernel 7.0.0-48-generic), instance `113977052`, created for the campaign and deleted after evidence capture (2.92 h, list price US$0.072/h ≈ US$0.21; account unbilled balance moved US$10.48 → US$10.70; deletion confirmed by HTTP 404 and an empty instance list). No other Linode instances were left running.
 
+## v4.17.0 official release rebenchmark (2026-12-20)
+
+Dedicated Linode g6-dedicated-4 (4 dedicated vCPU / 8 GiB, AMD EPYC 7713, host `114250335`). Official Linux binary SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319` (archive `0b32879d364e063db5f387a818258b45903cd39b0c240245740eee7bb15ecc5d`), release commit `876002025adbd8357ebd438334e7baefe6485a13`. Prepared corpus and templates were unchanged from the migration snapshot.
+
+| Operation | `artic` v4.16.0 | `artic` v4.17.0 | `artic-agent` v4.16.0 | `artic-agent` v4.17.0 |
+| --- | ---: | ---: | ---: | ---: |
+| Full `build --all` | 195.2 s | 199.3 s (candidate run 178.8 s) | 149.6 s | 154.1 s (candidate run 136.3 s) |
+| Warm no-op (3 runs, median) | 54.6 s | **27.95 s** (25.8–30.1) | 51.0 s | **27.07 s** (25.5–28.5) |
+| Warm no-op peak RSS | 338 MiB | **152 MiB** | 338 MiB | **151 MiB** |
+
+The host is metadata-latency sensitive because output/content paths use many unique directories; full-build differences are within run-to-run host variance (the candidate build on the same host was faster, 178.8/136.3 s), while no-op is about 2× faster and peak memory falls by more than half. Raw logs are in `evidence/v417/`. The migration still uses its own Python preparation/search stages; only the Nift full/no-op cells were rebenchmarked for this release.
+
 ## Pinned benchmark inputs
 
-- Nift: official release **v4.15.0**, SHA-256 `8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd` (unchanged).
+- Nift at original campaign: **v4.15.0**, SHA-256 `8feacba13c239d22b379d810fc037191c8e7b9ea6292dcd5282ca2dbe7e702fd` (historical evidence); current release: **v4.17.0**, SHA-256 `063cdc33b2b61cc5c34002f0c6d7ae1a1f7e1fd0da43b9c0892796bca3fd1319`.
 - Dataset: pinned `api-data` snapshot (same commit/VERSION/hash as README).
 - Source snapshots uploaded to the host: `artic-src.tar.gz` SHA-256 `38c19769e80b47491a33fa566a3134b91c4eb9bad15c1f463bdd9816e0bdfe71`; `artic-agent-src.tar.gz` SHA-256 `89a7a6ad5bcda6b7424a95dc5d24301190b7339a9c99a7cc53d57ffa37127ea4`; baseline Laravel payload `d9aca303d9f56afc7bb54afae465c9ff3eea776441cd0f49acff9821eac6f173`.
 - **Snapshot qualification:** the host campaign ran before the final verification-hardening pass (titles/artist-description HTML rendering cleanup, footer/licence wording, extra raw-dataset checks and `nift build --all` default). Those changes affect generated text by under 0.8% (average HTML: 17,857.6 → 17,858.0 B faithful; 3,995.4 → 4,026.2 B agent) and do not touch Nift or the host. Build/render timings are not expected to move beyond run-to-run noise; final local output bytes are recorded in `investigation/ROUTE-INVENTORY.md`. Embedded agent run reports carry `pipeline: "faithful artic"` from the pre-fix `build.py` label; `bench-results.json` records this in `pipeline_label_note`.
